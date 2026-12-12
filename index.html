@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문구점에 가요! · SoftKoreanStudio Kids</title>
+<style>
+:root{--cream:#fbf6e9;--paper:#fffdf7;--ink:#49352f;--teal:#214e49;--teal-soft:#e5f1eb;--wine:#762f3d;--gold:#ffd36d;--line:#e0cdb4;--muted:#78675b;--red:#a44348;--green:#2d745d;--shadow:0 3px 14px #49352f0b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 90% 0,#ffefc4,transparent 60%),var(--cream);color:var(--ink);font-family:Verdana,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px}
+button,input,select{font:inherit}
+button{background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-weight:700;padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+button:hover{filter:brightness(.98);border-color:#bda27b}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5f9c8b;outline-offset:2px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--gold);border-color:#d4a752}
+.soft{background:var(--teal-soft);border-color:#b1d1c7;color:var(--teal)}
+.selected{border:2px solid #49917a;background:#e9f6ee;color:var(--teal)}
+.danger{color:var(--red)}
+.ok{color:var(--green)}
+[hidden]{display:none!important}
+.shell{max-width:1450px;margin:auto;padding:14px 24px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font:bold 25px Georgia,serif;color:var(--wine)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools button,.tools select{padding:8px 10px;font-size:12px}
+.tools select{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+h1,h2,h3,h4,p{margin:0}
+h1{font-family:"Malgun Gothic",Verdana,sans-serif;color:var(--teal);font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.05em;line-height:1.12}
+h2{font-size:clamp(18px,2vw,25px)}
+h3{font-size:17px;color:var(--teal)}
+h4{font-size:14px;color:var(--teal)}
+.tag{font-size:12px;font-weight:bold;color:var(--teal);letter-spacing:.05em}
+.small{font-size:12px;color:var(--muted);line-height:1.45}
+.intro{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:1fr 1.24fr;min-height:340px}
+.heroText{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.heroText p{line-height:1.65}
+.progressPill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--teal-soft);border:1px solid #b1d1c7;color:var(--teal);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
+.heroArt{min-height:300px;position:relative}
+.heroArt img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.missionGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px}
+.missionCard{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;min-width:0}
+.missionCard.completed{border-color:#49917a;background:#f4fbf7}
+.missionCard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.missionCard b{color:var(--teal);font-size:16px}
+.missionCard small{font-size:11px;font-weight:normal;line-height:1.35}
+.doneBadge{position:absolute;top:14px;right:14px;background:#2d745d;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.mission{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--teal-soft);border:1px solid #bad9d0;border-radius:15px;padding:14px 17px}
+.mission p{line-height:1.45;margin-top:5px}
+.wallet{background:#fff3d0;border:1px solid #e4bd74;border-radius:13px;padding:8px 14px;min-width:140px;text-align:center;white-space:nowrap}
+.wallet small{display:block}
+.wallet strong{font-size:25px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:9px 0}
+.step{background:#eee7d9;border-radius:9px;text-align:center;font-size:12px;padding:9px 4px;font-weight:bold}
+.step.active{background:var(--gold)}
+.step.done{background:#d9eee3;color:var(--teal)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:11px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:var(--shadow)}
+.scene{position:relative;aspect-ratio:16/9;background:#dfcba9;overflow:hidden}
+.scene img{width:100%;height:100%;object-fit:cover}
+.sceneFade{animation:fade .25s ease}
+@keyframes fade{from{opacity:.55}to{opacity:1}}
+.sceneLabel{position:absolute;bottom:10px;left:10px;background:#fff8e8ed;border-radius:9px;padding:7px 12px;font-weight:bold;color:var(--teal);font-size:12px}
+.dialogue{padding:15px 16px 20px;min-height:165px;transition:background .2s,box-shadow .2s}
+.dialogue.speaking-seller{background:linear-gradient(180deg,#f2faf6 0%,var(--paper) 100%);box-shadow:inset 0 0 0 2px #5f9c8b}
+.player{background:#fff0cd;padding:10px 12px;border-radius:10px;margin-bottom:10px;line-height:1.45;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid transparent;transition:border-color .2s,background .2s}
+.player:hover{border-color:#d4a752}
+.player.speaking-customer{border-color:#d4a752;background:#ffe7aa}
+.wave{display:inline-flex;align-items:flex-end;gap:2px;height:14px;margin-left:6px;vertical-align:middle}
+.wave i{display:block;width:3px;background:var(--teal);border-radius:2px;animation:wave .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}
+.wave i:nth-child(3){animation-delay:.3s}
+@keyframes wave{0%,100%{height:4px}50%{height:14px}}
+.dialogueHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dialogueHead strong{color:var(--teal);display:inline-flex;align-items:center}
+.dialogueHead button{font-size:12px;padding:8px 10px}
+.reply{font-family:"Malgun Gothic",Verdana,sans-serif;font-size:clamp(22px,2.6vw,31px);font-weight:800;line-height:1.4;margin:9px 0 4px}
+.translation{font-size:13px;color:var(--muted);line-height:1.45}
+.activity{padding:14px;min-height:360px}
+.hint{border-left:3px solid #d5a052;background:#fff0d1;border-radius:6px;padding:9px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
+.section{margin:12px 0}
+.flex{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.check{background:#f5efe3;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.check.pass{background:#e3f3ea;border-color:#98cbb8;color:var(--teal)}
+.checkText{display:flex;flex-direction:column;gap:2px;min-width:0}
+.checkText b{font-size:13px}
+.checkText span{font-size:11px;color:var(--muted)}
+.check.pass .checkText span{color:#2e6b58}
+.miniSay{padding:4px 8px;font-size:12px;border-radius:8px;flex-shrink:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tabs button{font-size:12px;padding:7px 10px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.product{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;padding:8px;min-width:0;font-weight:normal}
+.product img{width:100%;height:78px;object-fit:contain;background:#f7f2e7;border-radius:8px;padding:4px}
+.product b{font-size:13px;color:var(--ink)}
+.product small{font-size:11px;color:var(--muted)}
+.price{font-size:12px;font-weight:700;color:var(--teal)}
+.stock{position:absolute;top:8px;right:8px;background:var(--wine);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
+.detail{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;background:#f9f4e8;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.detail img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
+.qty{display:flex;align-items:center;gap:10px;margin:8px 0}
+.qty button{padding:6px 12px}
+.actions{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.actionLine{display:grid;grid-template-columns:1fr auto;gap:6px}
+.actionLine>button:first-child{text-align:left}
+.actionLine>button:first-child small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+.listenGate{background:#eef7f3;border:1px dashed #69a594;border-radius:14px;padding:14px;text-align:center;margin:10px 0;display:flex;flex-direction:column;gap:8px;align-items:center}
+.listenGate p{font-size:13px;color:var(--teal);line-height:1.45}
+.basket{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.basketItem{display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;background:#faf5ea;border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+.basketItem img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
+.basketItem small{display:block;font-size:11px;color:var(--muted)}
+.basketItem .flex button{padding:5px 10px;font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-top:1px dashed var(--line);margin-top:6px}
+.paybox{background:#faf5ea;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:10px 0;display:flex;flex-direction:column;gap:8px;align-items:center}
+.paybox img{max-height:92px;max-width:140px;object-fit:contain}
+.cashGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.cashGrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}
+.cashGrid img{height:48px;object-fit:contain}
+.receipt{background:#fff;border:1px dashed #b9a58b;border-radius:12px;padding:14px;margin:10px 0;font-family:"Malgun Gothic",monospace}
+.receipt h3{text-align:center;margin-bottom:8px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.receiptLine{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}
+.receiptLine.totalrow{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:800;font-size:15px}
+.end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:10px 6px}
+.end>img{max-height:110px;object-fit:contain}
+.summaryCard{width:100%;text-align:left;background:#f4faf7;border:1px solid #b1d1c7;border-radius:14px;padding:12px 14px}
+.summaryCard h4{margin-bottom:8px}
+.summaryList{display:flex;flex-direction:column;gap:6px}
+.summaryRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #d5e7e0;border-radius:10px;padding:7px 10px}
+.summaryRow b{display:block;font-size:14px;color:var(--teal)}
+.summaryRow small{font-size:11px;color:var(--muted)}
+.notes{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
+dialog.dict{width:min(940px,94vw);max-height:86vh;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--paper);color:var(--ink)}
+dialog.dict::backdrop{background:#2c201880}
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+.dictionaryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:56vh;overflow:auto;padding-right:4px}
+.dictItem{display:grid;grid-template-columns:48px 1fr auto;gap:9px;align-items:center;background:#faf5ea;border:1px solid var(--line);border-radius:12px;padding:8px}
+.dictItem.phrase{grid-template-columns:1fr auto}
+.dictItem img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.dictItem b{display:block;font-size:14px}
+.dictItem small{font-size:11px;color:var(--muted)}
+@media (max-width:980px){.hero,.board{grid-template-columns:1fr}.missionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.shell{padding:10px 12px 20px}.missionGrid,.products,.checklist,.dictionaryGrid,.cashGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{font-size:11px}}
+</style></head><body><main class="shell">
+<header><div class="brand">SoftKoreanStudio Kids</div><nav class="tools"><button id="dict" class="soft">Словарь</button><button id="home" hidden>К миссиям</button><select id="mode" aria-label="Режим обучения"><option value="learn">Знакомство</option><option value="support" selected>С опорами</option><option value="listen">Без опор · слушай</option><option value="improv">Импровизация</option></select><button id="translate">Перевод: выкл.</button><button id="sound">Эффекты: вкл.</button><button id="full">На весь экран</button></nav></header>
+<section class="intro" id="intro"><div class="hero"><div class="heroText"><p class="tag">Один день в Корее · SoftKoreanStudio Kids</p><h1 lang="ko">문구점에 가요!</h1><h2>Магазин канцтоваров</h2><p>Посмотри школьный список, найди нужные товары, поговори с продавщицей и выполни миссию на корейском.</p><div class="progressPill" id="progressPill">★ Пройдено миссий: 0 / 5</div><p class="small">Выбери миссию. Сначала произноси фразу вслух, затем нажимай её; в режиме импровизации преподаватель выбирает ветку после ответа ученика.</p></div><div class="heroArt"><img id="cover" alt="Фасад корейского магазина канцтоваров"></div></div><div class="missionGrid" id="missionCards"></div></section>
+<section id="game" hidden><div class="mission"><div><h2 id="missionTitle"></h2><p id="missionDesc"></p></div><div class="wallet" id="wallet"><small>Бюджет / остаток</small><strong id="balance"></strong></div></div><div id="steps" class="steps"></div><div class="board"><section class="panel"><div class="scene"><img id="scene" alt="Сцена в магазине"><span class="sceneLabel" id="sceneLabel">문구점</span></div><div class="dialogue" id="dialogueBox"><p class="player" id="player" hidden></p><div class="dialogueHead"><strong lang="ko">직원 · продавщица <span class="wave" id="sellerWave" hidden><i></i><i></i><i></i></span></strong><div><button id="repeat" class="soft">🔊 Повторить</button> <button id="slow" class="soft">Медленнее</button></div></div><p id="reply" class="reply" lang="ko" aria-live="polite"></p><button id="reveal" class="soft" hidden>Показать реплику</button><p id="translation" class="translation" hidden></p></div></section><section class="panel activity" id="activity"></section></div><p class="notes" id="audioNote"></p></section>
+<dialog class="dict" id="dictionary"><div class="spread"><h2>Словарь · 문구점</h2><button id="closeDict">Закрыть</button></div><input id="search" type="search" class="search" placeholder="Корейское слово или русский перевод"><div id="dictTabs" class="tabs"></div><div id="dictList" class="dictionaryGrid"></div></dialog>
+<script>const ASSETS={"MG-COV-01":"images/MG-COV-01.webp","MG-INT-01":"images/MG-INT-01.webp","MG-CHR-01":"images/MG-CHR-01.webp","MG-CHR-02":"images/MG-CHR-02.webp","MG-CHR-03":"images/MG-CHR-03.webp","MG-SHL-01":"images/MG-SHL-01.webp","MG-SHL-02":"images/MG-SHL-02.webp","MG-SHL-03":"images/MG-SHL-03.webp","MG-PAY-01":"images/MG-PAY-01.webp","MG-PAY-02":"images/MG-PAY-02.webp","MG-END-01":"images/MG-END-01.webp","MG-END-02":"images/MG-END-02.webp","MG-PRP-pencil":"images/MG-PRP-pencil.webp","MG-PRP-eraser":"images/MG-PRP-eraser.webp","MG-PRP-sharpener":"images/MG-PRP-sharpener.webp","MG-PRP-mechanical-pencil":"images/MG-PRP-mechanical-pencil.webp","MG-PRP-pencil-leads":"images/MG-PRP-pencil-leads.webp","MG-PRP-black-pen":"images/MG-PRP-black-pen.webp","MG-PRP-red-pen":"images/MG-PRP-red-pen.webp","MG-PRP-highlighter":"images/MG-PRP-highlighter.webp","MG-PRP-correction-tape":"images/MG-PRP-correction-tape.webp","MG-PRP-permanent-marker":"images/MG-PRP-permanent-marker.webp","MG-PRP-pencil-case":"images/MG-PRP-pencil-case.webp","MG-PRP-ruler-15cm":"images/MG-PRP-ruler-15cm.webp","MG-PRP-lined-notebook":"images/MG-PRP-lined-notebook.webp","MG-PRP-grid-notebook":"images/MG-PRP-grid-notebook.webp","MG-PRP-dictation-notebook":"images/MG-PRP-dictation-notebook.webp","MG-PRP-school-reminder":"images/MG-PRP-school-reminder.webp","MG-PRP-study-notebook":"images/MG-PRP-study-notebook.webp","MG-PRP-sketchbook":"images/MG-PRP-sketchbook.webp","MG-PRP-origami-assorted":"images/MG-PRP-origami-assorted.webp","MG-PRP-origami-blue":"images/MG-PRP-origami-blue.webp","MG-PRP-pink-drawing-paper":"images/MG-PRP-pink-drawing-paper.webp","MG-PRP-a4-paper":"images/MG-PRP-a4-paper.webp","MG-PRP-sticky-notes":"images/MG-PRP-sticky-notes.webp","MG-PRP-letter-set":"images/MG-PRP-letter-set.webp","MG-PRP-glue-stick":"images/MG-PRP-glue-stick.webp","MG-PRP-liquid-glue":"images/MG-PRP-liquid-glue.webp","MG-PRP-scissors":"images/MG-PRP-scissors.webp","MG-PRP-clear-tape":"images/MG-PRP-clear-tape.webp","MG-PRP-double-sided-tape":"images/MG-PRP-double-sided-tape.webp","MG-PRP-ruler-30cm":"images/MG-PRP-ruler-30cm.webp","MG-PRP-compass":"images/MG-PRP-compass.webp","MG-PRP-protractor":"images/MG-PRP-protractor.webp","MG-PRP-colored-pencils":"images/MG-PRP-colored-pencils.webp","MG-PRP-markers-6":"images/MG-PRP-markers-6.webp","MG-PRP-markers-12":"images/MG-PRP-markers-12.webp","MG-PRP-crayons":"images/MG-PRP-crayons.webp","MG-PRP-watercolor":"images/MG-PRP-watercolor.webp","MG-PRP-paintbrush":"images/MG-PRP-paintbrush.webp","MG-PRP-palette":"images/MG-PRP-palette.webp","MG-PRP-modeling-clay":"images/MG-PRP-modeling-clay.webp","MG-PRP-pipe-cleaners":"images/MG-PRP-pipe-cleaners.webp","MG-PRP-stickers":"images/MG-PRP-stickers.webp","MG-PRP-birthday-card":"images/MG-PRP-birthday-card.webp","MG-PRP-gift-box":"images/MG-PRP-gift-box.webp","MG-PRP-wrapping-paper":"images/MG-PRP-wrapping-paper.webp","MG-PRP-ribbon":"images/MG-PRP-ribbon.webp","MG-PRP-keyring":"images/MG-PRP-keyring.webp","MG-PRP-document-folder":"images/MG-PRP-document-folder.webp","MG-PRP-basket":"images/MG-PRP-basket.webp","MG-PRP-paper-bag":"images/MG-PRP-paper-bag.webp","MG-PRP-receipt":"images/MG-PRP-receipt.webp","MG-PRP-terminal":"images/MG-PRP-terminal.webp","MG-PRP-note-1000":"images/MG-PRP-note-1000.webp","MG-PRP-note-5000":"images/MG-PRP-note-5000.webp","MG-PRP-note-10000":"images/MG-PRP-note-10000.webp","MG-PRP-coin-500":"images/MG-PRP-coin-500.webp","MG-PRP-coin-100":"images/MG-PRP-coin-100.webp","MG-PRP-coin-50":"images/MG-PRP-coin-50.webp","MG-PRP-bank-card":"images/MG-PRP-bank-card.webp","MG-PRP-school-backpack":"images/MG-PRP-school-backpack.webp"};</script>
+<script>const SPRITES={"sel_01a":"audio/sel_01a.mp3","sel_01b":"audio/sel_01b.mp3","sel_02a":"audio/sel_02a.mp3","sel_02b":"audio/sel_02b.mp3","sel_03":"audio/sel_03.mp3","sel_04":"audio/sel_04.mp3","sel_05":"audio/sel_05.mp3","sel_06":"audio/sel_06.mp3","sel_07":"audio/sel_07.mp3","sel_08":"audio/sel_08.mp3","cus_core_01":"audio/cus_core_01.mp3","cus_core_02":"audio/cus_core_02.mp3","cus_money_01":"audio/cus_money_01.mp3","cus_mission_01":"audio/cus_mission_01.mp3","cus_item_01":"audio/cus_item_01.mp3","cus_item_02":"audio/cus_item_02.mp3","cus_item_03":"audio/cus_item_03.mp3","cus_tail_01":"audio/cus_tail_01.mp3","cus_tail_02":"audio/cus_tail_02.mp3","cus_tail_03":"audio/cus_tail_03.mp3","cus_tail_04":"audio/cus_tail_04.mp3","voc_01":"audio/voc_01.mp3","voc_02":"audio/voc_02.mp3","voc_03":"audio/voc_03.mp3","voc_04":"audio/voc_04.mp3","voc_05":"audio/voc_05.mp3"};const AUDIO_MAP={"seller|어서 와! 오늘은 뭐 찾고 있어?":["sel_01a",0.0,2.3],"seller|어서 와. 무슨 일이야?":["sel_01a",3.48,5.12],"seller|여기 있어. 천천히 골라 봐.":["sel_01a",6.11,8.52],"seller|천천히 골라 봐.":["sel_01a",9.37,10.44],"seller|미안, 파란색은 다 나갔어. 다른 색은 어때?":["sel_01a",11.42,14.87],"seller|응, 여기 있어. 더 필요한 거 있어?":["sel_01a",15.74,18.02],"seller|알았어. 이건 뺄게.":["sel_01a",18.89,20.22],"seller|파란색 색종이를 찾는 거였지? 먼저 확인해 볼까?":["sel_01a",21.14,24.48],"seller|준비물 목록을 다시 봐 봐. 빠진 게 있거나 개수가 다르네.":["sel_01a",25.3,29.53],"seller|돈이 부족하네. 더 싼 거로 바꿀까? 필요 없는 건 뺄 수도 있어.":["sel_01a",30.36,35.44],"seller|선물 포장해 줄까? 포장은 오백 원이야.":["sel_01b",0.0,3.14],"seller|포장하면 돈이 부족하니까 포장 없이 할까?":["sel_01b",3.73,7.2],"seller|여섯 색짜리는 이천오백 원이야.":["sel_01b",8.11,10.24],"seller|좋아. 여섯 색짜리로 바꿨어.":["sel_01b",10.96,13.23],"seller|현금으로 낼 거야? 여기 줘.":["sel_01b",14.2,16.28],"seller|카드를 단말기에 대 줘.":["sel_01b",17.16,18.75],"seller|돈이 조금 모자라. 다시 확인해 봐.":["sel_01b",19.71,22.27],"seller|어? 결제가 안 됐네. 다시 해 볼까?":["sel_01b",23.15,26.1],"seller|결제됐어. 영수증 확인해 봐.":["sel_01b",26.91,29.17],"seller|아, 잘못 적었네. 미안. 다시 줄게.":["sel_01b",30.12,33.05],"seller|영수증 잘 확인해 봐.":["sel_02a",0.0,1.4],"seller|봉투 필요해?":["sel_02a",2.08,2.89],"seller|여기 선물이야.":["sel_02a",3.8,4.64],"seller|여기 있어. 내일 학교 잘 다녀와!":["sel_02a",5.58,8.16],"seller|아, 카드가 빠졌네. 미안! 여기 있어.":["sel_02a",8.9,12.17],"seller|그래, 잘 가!":["sel_02a",13.04,14.02],"seller|어떤 거 샀어? 어디가 이상해?":["sel_02a",14.85,17.06],"seller|아, 그렇구나. 영수증 있어?":["sel_02a",17.83,20.42],"seller|확인했어. 같은 걸로 바꿔 줄까, 다른 색으로 줄까?":["sel_02a",21.28,24.59],"seller|여기 새 펜이야. 한번 써 봐.":["sel_02a",25.46,27.17],"seller|잘 써지지? 다음에 또 와!":["sel_02b",0.0,2.45],"seller|한 개 뺐어.":["sel_02b",3.66,4.3],"seller|하나 더 넣었어.":["sel_02b",5.34,6.21],"seller|어떤 선물을 찾고 있어? 천천히 골라 봐.":["sel_02b",7.44,10.43],"seller|준비물 목록 있어?":["sel_02b",11.7,12.9],"seller|좋아, 선반을 같이 봐 보자.":["sel_02b",14.26,16.0],"seller|미안, 지금은 0.5밀리밖에 없어.":["sel_02b",17.27,20.4],"seller|응, 여러 가지 색이 있는 색종이가 있어.":["sel_02b",21.49,23.64],"seller|어떻게 결제할 거야?":["sel_02b",25.04,26.15],"seller|응, 이거? 몇 자루 필요해?":["sel_02b",27.09,28.96],"seller|하나에 오백 원이야.":["sel_03",0.0,1.2],"seller|응, 이거? 몇 개 필요해?":["sel_03",2.18,3.91],"seller|하나에 칠백 원이야.":["sel_03",4.55,5.79],"seller|하나에 천이백 원이야.":["sel_03",6.58,8.02],"seller|하나에 이천 원이야.":["sel_03",8.54,10.05],"seller|응, 이거? 몇 통 필요해?":["sel_03",10.52,12.23],"seller|하나에 천 원이야.":["sel_03",12.88,14.09],"seller|빨간색 볼펜도 있어. 이건 어때?":["sel_03",14.81,17.4],"seller|이건 천 원이고, 다른 건 천 원이야.":["sel_03",18.06,20.51],"seller|검은색 볼펜도 있어. 이건 어때?":["sel_03",21.11,23.34],"seller|하나에 천오백 원이야.":["sel_03",23.94,25.25],"seller|하나에 사천오백 원이야.":["sel_03",25.84,27.58],"seller|응, 이거? 몇 권 필요해?":["sel_03",28.13,29.86],"seller|하나에 천팔백 원이야.":["sel_03",30.39,32.02],"seller|하나에 천칠백 원이야.":["sel_03",32.67,34.24],"seller|하나에 이천오백 원이야.":["sel_03",34.89,36.64],"seller|응, 이거? 몇 팩 필요해?":["sel_03",37.26,39.06],"seller|파란색 색종이도 있어. 이건 어때?":["sel_03",39.7,42.0],"seller|이건 천오백 원이고, 다른 건 천오백 원이야.":["sel_03",42.63,46.0],"seller|색종이도 있어. 이건 어때?":["sel_03",46.74,48.69],"seller|응, 이거? 몇 세트 필요해?":["sel_04",0.0,2.19],"seller|물풀도 있어. 이건 어때?":["sel_04",2.93,5.1],"seller|이건 천 원이고, 다른 건 천이백 원이야.":["sel_04",6.16,8.9],"seller|딱풀도 있어. 이건 어때?":["sel_04",9.89,11.62],"seller|이건 천이백 원이고, 다른 건 천 원이야.":["sel_04",12.62,15.24],"seller|15cm 자도 있어. 이건 어때?":["sel_04",16.2,18.65],"seller|이건 천오백 원이고, 다른 건 천 원이야.":["sel_04",19.57,22.16],"seller|하나에 삼천 원이야.":["sel_04",23.12,24.36],"seller|하나에 삼천오백 원이야.":["sel_04",25.24,26.94],"seller|6색 사인펜도 있어. 이건 어때?":["sel_04",27.98,30.3],"seller|이건 삼천오백 원이고, 다른 건 이천오백 원이야.":["sel_04",31.28,34.61],"seller|응, 이거? 몇 묶음 필요해?":["sel_04",35.67,37.71],"seller|응, 이거? 몇 장 필요해?":["sel_04",38.68,40.52],"seller|다 해서 칠천오백 원이야. 어떻게 결제할 거야?":["sel_04",41.51,44.75],"seller|거스름돈 이천오백 원이야.":["sel_04",45.7,47.7],"seller|아니야. 이천오백 원이야. 다시 들어 봐.":["sel_04",48.31,51.06],"seller|다 해서 팔천 원이야. 어떻게 결제할 거야?":["sel_04",52.04,54.88],"seller|거스름돈 이천 원이야.":["sel_04",55.84,57.34],"seller|아니야. 이천 원이야. 다시 들어 봐.":["sel_04",57.84,60.4],"seller|다 해서 팔천이백 원이야. 어떻게 결제할 거야?":["sel_04",61.5,64.64],"seller|거스름돈 천팔백 원이야.":["sel_05",0.0,1.76],"seller|아니야. 천팔백 원이야. 다시 들어 봐.":["sel_05",2.47,5.31],"seller|다 해서 팔천오백 원이야. 어떻게 결제할 거야?":["sel_05",6.15,9.12],"seller|거스름돈 천오백 원이야.":["sel_05",9.97,11.66],"seller|아니야. 천오백 원이야. 다시 들어 봐.":["sel_05",12.34,14.9],"seller|다 해서 팔천칠백 원이야. 어떻게 결제할 거야?":["sel_05",15.73,18.64],"seller|거스름돈 천삼백 원이야.":["sel_05",19.35,20.96],"seller|아니야. 천삼백 원이야. 다시 들어 봐.":["sel_05",21.73,24.48],"seller|다 해서 팔천구백 원이야. 어떻게 결제할 거야?":["sel_05",25.29,27.95],"seller|거스름돈 천백 원이야.":["sel_05",28.62,30.14],"seller|아니야. 천백 원이야. 다시 들어 봐.":["sel_05",30.76,33.4],"seller|다 해서 구천 원이야. 어떻게 결제할 거야?":["sel_05",34.16,36.77],"seller|거스름돈 천 원이야.":["sel_05",37.41,38.76],"seller|아니야. 천 원이야. 다시 들어 봐.":["sel_05",39.53,41.88],"seller|다 해서 구천이백 원이야. 어떻게 결제할 거야?":["sel_05",42.6,45.33],"seller|거스름돈 팔백 원이야.":["sel_05",46.21,47.6],"seller|아니야. 팔백 원이야. 다시 들어 봐.":["sel_05",48.22,50.71],"seller|다 해서 구천삼백 원이야. 어떻게 결제할 거야?":["sel_05",51.42,54.15],"seller|거스름돈 칠백 원이야.":["sel_05",54.85,56.16],"seller|아니야. 칠백 원이야. 다시 들어 봐.":["sel_05",56.79,59.37],"seller|다 해서 구천사백 원이야. 어떻게 결제할 거야?":["sel_06",0.0,3.68],"seller|거스름돈 육백 원이야.":["sel_06",4.84,7.09],"seller|아니야. 육백 원이야. 다시 들어 봐.":["sel_06",8.07,10.62],"seller|다 해서 구천오백 원이야. 어떻게 결제할 거야?":["sel_06",11.71,15.5],"seller|거스름돈 오백 원이야.":["sel_06",16.48,18.56],"seller|아니야. 오백 원이야. 다시 들어 봐.":["sel_06",19.53,22.17],"seller|다 해서 구천육백 원이야. 어떻게 결제할 거야?":["sel_06",23.39,27.1],"seller|거스름돈 사백 원이야.":["sel_06",28.31,30.12],"seller|아니야. 사백 원이야. 다시 들어 봐.":["sel_06",31.06,33.64],"seller|다 해서 구천칠백 원이야. 어떻게 결제할 거야?":["sel_06",34.55,38.75],"seller|거스름돈 삼백 원이야.":["sel_06",39.81,41.61],"seller|아니야. 삼백 원이야. 다시 들어 봐.":["sel_06",42.49,45.11],"seller|다 해서 구천팔백 원이야. 어떻게 결제할 거야?":["sel_06",46.4,49.94],"seller|거스름돈 이백 원이야.":["sel_06",50.9,52.97],"seller|아니야. 이백 원이야. 다시 들어 봐.":["sel_06",53.93,56.85],"seller|다 해서 구천구백 원이야. 어떻게 결제할 거야?":["sel_06",58.04,61.67],"seller|거스름돈 백 원이야.":["sel_06",62.78,64.52],"seller|아니야. 백 원이야. 다시 들어 봐.":["sel_06",65.38,67.83],"seller|다 해서 만 원이야. 어떻게 결제할 거야?":["sel_06",68.66,72.15],"seller|다 해서 사천이백 원이야. 어떻게 결제할 거야?":["sel_06",73.22,76.77],"seller|다 해서 오천 원이야. 어떻게 결제할 거야?":["sel_07",0.0,3.27],"seller|거스름돈 삼천 원이야.":["sel_07",4.23,6.05],"seller|아니야. 삼천 원이야. 다시 들어 봐.":["sel_07",7.14,9.75],"seller|다 해서 오천오백 원이야. 어떻게 결제할 거야?":["sel_07",10.82,14.29],"seller|다 해서 오천칠백 원이야. 어떻게 결제할 거야?":["sel_07",15.35,18.79],"seller|거스름돈 이천삼백 원이야.":["sel_07",19.93,21.97],"seller|아니야. 이천삼백 원이야. 다시 들어 봐.":["sel_07",23.03,25.85],"seller|다 해서 육천 원이야. 어떻게 결제할 거야?":["sel_07",26.82,29.75],"seller|다 해서 육천이백 원이야. 어떻게 결제할 거야?":["sel_07",30.66,34.12],"seller|다 해서 육천사백 원이야. 어떻게 결제할 거야?":["sel_07",35.17,38.21],"seller|거스름돈 천육백 원이야.":["sel_07",39.23,41.02],"seller|아니야. 천육백 원이야. 다시 들어 봐.":["sel_07",41.97,44.42],"seller|다 해서 육천오백 원이야. 어떻게 결제할 거야?":["sel_07",45.47,48.61],"seller|다 해서 육천칠백 원이야. 어떻게 결제할 거야?":["sel_07",49.56,52.79],"seller|다 해서 육천팔백 원이야. 어떻게 결제할 거야?":["sel_07",53.7,56.88],"seller|거스름돈 천이백 원이야.":["sel_07",57.77,59.62],"seller|아니야. 천이백 원이야. 다시 들어 봐.":["sel_07",60.54,62.93],"seller|다 해서 육천구백 원이야. 어떻게 결제할 거야?":["sel_07",63.89,67.1],"seller|다 해서 칠천 원이야. 어떻게 결제할 거야?":["sel_07",67.96,70.75],"seller|다 해서 칠천백 원이야. 어떻게 결제할 거야?":["sel_07",71.6,74.64],"seller|거스름돈 구백 원이야.":["sel_08",0.0,1.59],"seller|아니야. 구백 원이야. 다시 들어 봐.":["sel_08",2.7,5.41],"seller|다 해서 칠천이백 원이야. 어떻게 결제할 거야?":["sel_08",6.61,9.84],"seller|다 해서 칠천삼백 원이야. 어떻게 결제할 거야?":["sel_08",10.83,14.03],"seller|다 해서 칠천사백 원이야. 어떻게 결제할 거야?":["sel_08",14.96,18.11],"seller|다 해서 칠천육백 원이야. 어떻게 결제할 거야?":["sel_08",19.03,22.24],"seller|다 해서 칠천칠백 원이야. 어떻게 결제할 거야?":["sel_08",23.23,26.4],"seller|다 해서 칠천팔백 원이야. 어떻게 결제할 거야?":["sel_08",27.34,30.56],"seller|다 해서 칠천구백 원이야. 어떻게 결제할 거야?":["sel_08",31.4,34.55],"customer|필기구 어디에 있어요?":["cus_core_01",0.0,1.69],"customer|공책이랑 종이 어디에 있어요?":["cus_core_01",2.56,4.88],"customer|만들기 재료 어디에 있어요?":["cus_core_01",5.85,7.63],"customer|미술용품 어디에 있어요?":["cus_core_01",8.53,10.35],"customer|선물 어디에 있어요?":["cus_core_01",11.31,12.76],"customer|다 해서 얼마예요?":["cus_core_01",13.8,15.06],"customer|안녕하세요. 친구 생일 선물을 사러 왔어요.":["cus_core_01",15.94,19.25],"customer|안녕하세요. 준비물 사러 왔어요.":["cus_core_01",19.83,22.47],"customer|네, 여기 있어요.":["cus_core_01",23.13,24.18],"customer|이거 얼마예요?":["cus_core_01",24.96,26.01],"customer|다른 것도 있어요?":["cus_core_01",26.82,27.94],"customer|이거랑 저거랑 뭐가 달라요?":["cus_core_01",28.61,31.05],"customer|0.7밀리도 있어요?":["cus_core_01",31.91,33.47],"customer|다른 색도 있어요?":["cus_core_01",34.23,35.45],"customer|그럼 이 색종이 주세요.":["cus_core_01",36.01,37.84],"customer|좀 더 싼 거 있어요?":["cus_core_01",38.62,40.01],"customer|여섯 색짜리로 바꿔 주세요.":["cus_core_01",40.8,42.49],"customer|네, 포장해 주세요.":["cus_core_01",43.28,44.47],"customer|아니요, 괜찮아요.":["cus_core_01",45.27,46.42],"customer|현금으로 낼게요.":["cus_core_01",47.11,48.3],"customer|카드로 할게요.":["cus_core_01",49.02,49.95],"customer|다시 해 주세요.":["cus_core_02",0.0,1.11],"customer|저 이거 안 샀는데요.":["cus_core_02",3.38,4.97],"customer|네, 맞아요.":["cus_core_02",7.0,7.99],"customer|영수증 주세요.":["cus_core_02",9.88,11.04],"customer|네, 봉투 주세요.":["cus_core_02",12.7,14.12],"customer|아니요, 가방에 넣을게요.":["cus_core_02",15.61,17.46],"customer|저 생일 카드도 샀는데요.":["cus_core_02",18.88,21.0],"customer|감사합니다. 안녕히 계세요.":["cus_core_02",22.2,24.15],"customer|어제 여기서 펜을 샀는데요.":["cus_core_02",25.35,27.62],"customer|이 펜이 잘 안 써져요.":["cus_core_02",28.88,31.01],"customer|교환할 수 있어요?":["cus_core_02",32.01,33.14],"customer|네, 잘 써져요. 감사합니다.":["cus_core_02",34.46,36.61],"customer|파란색 색종이 있어요?":["cus_core_02",37.77,39.38],"customer|이거 좀 보여 주세요.":["cus_core_02",40.55,42.19],"customer|포장해 주세요.":["cus_core_02",43.36,44.26],"customer|여기요.":["cus_core_02",45.18,45.74],"customer|가방에 넣을게요.":["cus_core_02",46.74,47.85],"customer|다른 것도 있어요.":["cus_core_02",48.59,49.73],"customer|여기 있어요.":["cus_core_02",50.92,51.75],"customer|검은색 볼펜으로 바꿔 주세요.":["cus_core_02",52.48,54.46],"customer|빨간색 볼펜으로 바꿔 주세요.":["cus_core_02",55.13,57.08],"customer|여기 오백 원이요.":["cus_money_01",0.0,1.74],"customer|여기 천 원이요.":["cus_money_01",2.19,3.42],"customer|여기 천오백 원이요.":["cus_money_01",4.29,5.89],"customer|여기 이천 원이요.":["cus_money_01",6.64,7.95],"customer|여기 이천오백 원이요.":["cus_money_01",8.73,10.29],"customer|여기 삼천 원이요.":["cus_money_01",11.09,12.41],"customer|여기 삼천오백 원이요.":["cus_money_01",13.25,14.97],"customer|여기 사천 원이요.":["cus_money_01",15.75,16.91],"customer|여기 사천오백 원이요.":["cus_money_01",17.75,19.37],"customer|여기 오천 원이요.":["cus_money_01",20.05,21.23],"customer|여기 오천오백 원이요.":["cus_money_01",22.0,23.59],"customer|여기 육천 원이요.":["cus_money_01",24.25,25.37],"customer|여기 육천오백 원이요.":["cus_money_01",26.15,27.71],"customer|여기 칠천 원이요.":["cus_money_01",28.39,29.6],"customer|여기 칠천오백 원이요.":["cus_money_01",30.39,32.01],"customer|여기 팔천 원이요.":["cus_money_01",32.66,33.8],"customer|여기 팔천오백 원이요.":["cus_money_01",34.55,36.04],"customer|여기 구천 원이요.":["cus_money_01",36.66,37.83],"customer|여기 구천오백 원이요.":["cus_money_01",38.54,40.1],"customer|여기 만 원이요.":["cus_money_01",40.6,41.73],"customer|색종이 한 팩 주세요.":["cus_mission_01",0.0,1.41],"customer|파란색 색종이 한 팩 주세요.":["cus_mission_01",2.76,4.87],"customer|딱풀 한 개 주세요.":["cus_mission_01",6.02,7.23],"customer|안전가위 한 개 주세요.":["cus_mission_01",8.22,9.77],"customer|6색 사인펜 한 세트 주세요.":["cus_mission_01",10.79,13.01],"customer|12색 사인펜 한 세트 주세요.":["cus_mission_01",13.72,15.98],"customer|스티커 한 장 주세요.":["cus_mission_01",16.85,18.25],"customer|연필 두 자루 주세요.":["cus_mission_01",19.02,20.48],"customer|연필 한 자루 주세요.":["cus_mission_01",21.33,22.67],"customer|지우개 한 개 주세요.":["cus_mission_01",23.4,24.69],"customer|칸 공책 한 권 주세요.":["cus_mission_01",25.51,26.96],"customer|15cm 자 한 개 주세요.":["cus_mission_01",27.79,29.98],"customer|키링 한 개 주세요.":["cus_mission_01",30.68,31.81],"customer|필통 한 개 주세요.":["cus_mission_01",32.55,33.81],"customer|생일 카드 한 장 주세요.":["cus_mission_01",34.49,36.07],"customer|선물 상자 한 개 주세요.":["cus_mission_01",36.8,38.39],"customer|포장지 한 장 주세요.":["cus_mission_01",39.18,40.57],"customer|스티커 빼 주세요.":["cus_mission_01",41.26,42.38],"customer|키링 빼 주세요.":["cus_mission_01",43.16,44.09],"customer|12색 사인펜 빼 주세요.":["cus_mission_01",44.86,46.63],"cus_item|연필":["cus_item_01",0.0,0.87],"cus_item|지우개":["cus_item_01",2.41,3.35],"cus_item|연필깎이":["cus_item_01",4.87,6.16],"cus_item|샤프":["cus_item_01",7.39,8.19],"cus_item|샤프심":["cus_item_01",9.37,10.32],"cus_item|검은색 볼펜":["cus_item_01",11.38,13.18],"cus_item|빨간색 볼펜":["cus_item_01",13.79,15.37],"cus_item|형광펜":["cus_item_01",16.4,17.43],"cus_item|수정테이프":["cus_item_01",18.4,19.65],"cus_item|네임펜":["cus_item_01",20.7,21.48],"cus_item|필통":["cus_item_01",22.46,23.16],"cus_item|15cm 자":["cus_item_01",23.63,26.02],"cus_item|줄 공책":["cus_item_01",27.06,28.23],"cus_item|칸 공책":["cus_item_01",29.14,30.64],"cus_item|받아쓰기 공책":["cus_item_01",31.24,32.85],"cus_item|알림장":["cus_item_01",33.58,34.42],"cus_item|종합장":["cus_item_02",0.0,1.13],"cus_item|스케치북":["cus_item_02",2.4,3.46],"cus_item|색종이":["cus_item_02",4.9,5.76],"cus_item|파란색 색종이":["cus_item_02",7.28,9.22],"cus_item|색도화지":["cus_item_02",10.68,11.88],"cus_item|A4 용지":["cus_item_02",13.3,14.56],"cus_item|포스트잇":["cus_item_02",16.06,16.91],"cus_item|편지지 세트":["cus_item_02",18.32,19.58],"cus_item|딱풀":["cus_item_02",20.97,21.68],"cus_item|물풀":["cus_item_02",23.1,23.91],"cus_item|안전가위":["cus_item_02",25.31,26.35],"cus_item|테이프":["cus_item_02",27.65,28.49],"cus_item|양면테이프":["cus_item_02",29.83,31.05],"cus_item|30cm 자":["cus_item_02",32.37,34.18],"cus_item|컴퍼스":["cus_item_02",35.65,36.53],"cus_item|각도기":["cus_item_02",37.83,38.64],"cus_item|색연필":["cus_item_03",0.0,1.38],"cus_item|6색 사인펜":["cus_item_03",3.1,5.51],"cus_item|12색 사인펜":["cus_item_03",7.05,9.67],"cus_item|크레파스":["cus_item_03",11.12,12.13],"cus_item|물감":["cus_item_03",13.54,14.34],"cus_item|붓":["cus_item_03",15.59,15.91],"cus_item|팔레트":["cus_item_03",17.05,17.88],"cus_item|색점토":["cus_item_03",19.29,20.37],"cus_item|모루":["cus_item_03",21.39,22.01],"cus_item|스티커":["cus_item_03",23.25,24.15],"cus_item|생일 카드":["cus_item_03",25.17,26.23],"cus_item|선물 상자":["cus_item_03",27.47,28.85],"cus_item|포장지":["cus_item_03",29.99,30.8],"cus_item|리본":["cus_item_03",31.89,32.54],"cus_item|키링":["cus_item_03",33.53,34.3],"cus_item|L자 파일":["cus_item_03",35.22,36.7],"cus_tail|빼 주세요.":["cus_tail_01",0.0,0.72],"cus_tail|하나 빼 주세요.":["cus_tail_01",2.38,3.73],"cus_tail|하나 더 주세요.":["cus_tail_01",5.21,6.54],"cus_tail|한 개 주세요.":["cus_tail_01",8.12,9.18],"cus_tail|두 개 주세요.":["cus_tail_01",10.8,11.83],"cus_tail|세 개 주세요.":["cus_tail_01",13.44,14.42],"cus_tail|네 개 주세요.":["cus_tail_01",16.0,17.03],"cus_tail|다섯 개 주세요.":["cus_tail_01",18.6,19.77],"cus_tail|여섯 개 주세요.":["cus_tail_01",21.27,22.35],"cus_tail|일곱 개 주세요.":["cus_tail_01",23.97,25.14],"cus_tail|여덟 개 주세요.":["cus_tail_01",26.75,27.82],"cus_tail|아홉 개 주세요.":["cus_tail_01",29.43,30.54],"cus_tail|열 개 주세요.":["cus_tail_01",32.14,33.11],"cus_tail|한 권 주세요.":["cus_tail_01",34.69,35.73],"cus_tail|두 권 주세요.":["cus_tail_01",37.34,38.42],"cus_tail|세 권 주세요.":["cus_tail_01",40.0,41.08],"cus_tail|네 권 주세요.":["cus_tail_01",42.66,43.62],"cus_tail|다섯 권 주세요.":["cus_tail_01",45.14,46.32],"cus_tail|여섯 권 주세요.":["cus_tail_01",47.92,49.0],"cus_tail|일곱 권 주세요.":["cus_tail_01",50.61,51.78],"cus_tail|여덟 권 주세요.":["cus_tail_01",53.38,54.48],"cus_tail|아홉 권 주세요.":["cus_tail_02",0.0,1.14],"cus_tail|열 권 주세요.":["cus_tail_02",3.56,4.57],"cus_tail|한 묶음 주세요.":["cus_tail_02",6.56,7.71],"cus_tail|두 묶음 주세요.":["cus_tail_02",9.5,10.61],"cus_tail|세 묶음 주세요.":["cus_tail_02",12.26,13.38],"cus_tail|네 묶음 주세요.":["cus_tail_02",15.2,16.31],"cus_tail|다섯 묶음 주세요.":["cus_tail_02",17.85,19.05],"cus_tail|여섯 묶음 주세요.":["cus_tail_02",20.45,21.85],"cus_tail|일곱 묶음 주세요.":["cus_tail_02",23.08,24.19],"cus_tail|여덟 묶음 주세요.":["cus_tail_02",25.72,26.85],"cus_tail|아홉 묶음 주세요.":["cus_tail_02",28.46,29.59],"cus_tail|열 묶음 주세요.":["cus_tail_02",31.23,32.25],"cus_tail|한 세트 주세요.":["cus_tail_02",33.92,34.94],"cus_tail|두 세트 주세요.":["cus_tail_02",36.44,37.42],"cus_tail|세 세트 주세요.":["cus_tail_02",38.82,39.85],"cus_tail|네 세트 주세요.":["cus_tail_02",41.57,42.56],"cus_tail|다섯 세트 주세요.":["cus_tail_02",44.18,45.25],"cus_tail|여섯 세트 주세요.":["cus_tail_02",46.71,47.79],"cus_tail|일곱 세트 주세요.":["cus_tail_02",49.16,50.27],"cus_tail|여덟 세트 주세요.":["cus_tail_02",51.68,52.7],"cus_tail|아홉 세트 주세요.":["cus_tail_02",54.12,55.14],"cus_tail|열 세트 주세요.":["cus_tail_03",0.0,1.35],"cus_tail|한 자루 주세요.":["cus_tail_03",2.09,3.16],"cus_tail|두 자루 주세요.":["cus_tail_03",3.97,5.19],"cus_tail|세 자루 주세요.":["cus_tail_03",6.03,7.2],"cus_tail|네 자루 주세요.":["cus_tail_03",7.98,9.18],"cus_tail|다섯 자루 주세요.":["cus_tail_03",10.08,11.28],"cus_tail|여섯 자루 주세요.":["cus_tail_03",12.05,13.31],"cus_tail|일곱 자루 주세요.":["cus_tail_03",14.17,15.5],"cus_tail|여덟 자루 주세요.":["cus_tail_03",16.32,17.51],"cus_tail|아홉 자루 주세요.":["cus_tail_03",18.23,19.51],"cus_tail|열 자루 주세요.":["cus_tail_03",20.11,21.26],"cus_tail|한 장 주세요.":["cus_tail_03",22.06,23.13],"cus_tail|두 장 주세요.":["cus_tail_03",23.96,24.98],"cus_tail|세 장 주세요.":["cus_tail_03",25.76,26.8],"cus_tail|네 장 주세요.":["cus_tail_03",27.58,28.58],"cus_tail|다섯 장 주세요.":["cus_tail_03",29.38,30.51],"cus_tail|여섯 장 주세요.":["cus_tail_03",31.29,32.48],"cus_tail|일곱 장 주세요.":["cus_tail_03",33.18,34.3],"cus_tail|여덟 장 주세요.":["cus_tail_03",35.03,36.21],"cus_tail|아홉 장 주세요.":["cus_tail_03",36.94,38.03],"cus_tail|열 장 주세요.":["cus_tail_03",38.74,39.76],"cus_tail|한 통 주세요.":["cus_tail_04",0.0,1.13],"cus_tail|두 통 주세요.":["cus_tail_04",2.58,3.55],"cus_tail|세 통 주세요.":["cus_tail_04",4.8,5.91],"cus_tail|네 통 주세요.":["cus_tail_04",7.16,8.16],"cus_tail|다섯 통 주세요.":["cus_tail_04",9.32,10.53],"cus_tail|여섯 통 주세요.":["cus_tail_04",11.56,12.65],"cus_tail|일곱 통 주세요.":["cus_tail_04",13.9,15.05],"cus_tail|여덟 통 주세요.":["cus_tail_04",16.11,17.17],"cus_tail|아홉 통 주세요.":["cus_tail_04",18.08,19.41],"cus_tail|열 통 주세요.":["cus_tail_04",20.47,21.44],"cus_tail|한 팩 주세요.":["cus_tail_04",22.39,23.39],"cus_tail|두 팩 주세요.":["cus_tail_04",24.38,25.31],"cus_tail|세 팩 주세요.":["cus_tail_04",26.2,27.32],"cus_tail|네 팩 주세요.":["cus_tail_04",28.27,29.22],"cus_tail|다섯 팩 주세요.":["cus_tail_04",30.24,31.33],"cus_tail|여섯 팩 주세요.":["cus_tail_04",32.24,33.26],"cus_tail|일곱 팩 주세요.":["cus_tail_04",34.18,35.28],"cus_tail|여덟 팩 주세요.":["cus_tail_04",36.06,37.22],"cus_tail|아홉 팩 주세요.":["cus_tail_04",38.07,39.11],"cus_tail|열 팩 주세요.":["cus_tail_04",39.89,40.82],"vocabulary|연필":["voc_01",0.0,0.72],"vocabulary|지우개":["voc_01",2.4,3.12],"vocabulary|연필깎이":["voc_01",4.67,5.73],"vocabulary|샤프":["voc_01",7.26,7.93],"vocabulary|샤프심":["voc_01",9.43,10.21],"vocabulary|검은색 볼펜":["voc_01",11.53,12.94],"vocabulary|빨간색 볼펜":["voc_01",14.46,15.73],"vocabulary|형광펜":["voc_01",17.04,17.89],"vocabulary|수정테이프":["voc_01",19.32,20.45],"vocabulary|네임펜":["voc_01",21.9,22.63],"vocabulary|필통":["voc_01",24.18,24.82],"vocabulary|15cm 자":["voc_01",26.16,27.84],"vocabulary|줄 공책":["voc_01",29.2,30.04],"vocabulary|칸 공책":["voc_01",31.23,32.23],"vocabulary|받아쓰기 공책":["voc_01",33.5,34.89],"vocabulary|알림장":["voc_01",36.13,36.98],"vocabulary|종합장":["voc_01",38.21,39.1],"vocabulary|스케치북":["voc_01",40.28,41.19],"vocabulary|색종이":["voc_01",42.54,43.32],"vocabulary|파란색 색종이":["voc_01",44.61,45.85],"vocabulary|색도화지":["voc_01",47.02,48.17],"vocabulary|A4 용지":["voc_02",0.0,1.28],"vocabulary|포스트잇":["voc_02",3.44,4.19],"vocabulary|편지지 세트":["voc_02",6.19,7.41],"vocabulary|딱풀":["voc_02",9.63,10.2],"vocabulary|물풀":["voc_02",12.1,12.77],"vocabulary|안전가위":["voc_02",14.67,15.54],"vocabulary|테이프":["voc_02",17.35,17.99],"vocabulary|양면테이프":["voc_02",19.75,20.85],"vocabulary|30cm 자":["voc_02",22.68,24.35],"vocabulary|컴퍼스":["voc_02",26.19,26.93],"vocabulary|각도기":["voc_02",28.58,29.29],"vocabulary|색연필":["voc_02",30.95,31.79],"vocabulary|6색 사인펜":["voc_02",33.38,34.77],"vocabulary|12색 사인펜":["voc_02",36.2,37.87],"vocabulary|크레파스":["voc_02",39.3,40.23],"vocabulary|물감":["voc_02",41.79,42.5],"vocabulary|붓":["voc_02",44.26,44.54],"vocabulary|팔레트":["voc_02",46.22,46.93],"vocabulary|색점토":["voc_02",48.19,49.08],"vocabulary|모루":["voc_02",50.37,50.86],"vocabulary|스티커":["voc_02",51.98,52.73],"vocabulary|생일 카드":["voc_03",0.0,1.16],"vocabulary|선물 상자":["voc_03",3.8,5.04],"vocabulary|포장지":["voc_03",7.34,8.14],"vocabulary|리본":["voc_03",10.25,10.89],"vocabulary|키링":["voc_03",12.67,13.33],"vocabulary|L자 파일":["voc_03",15.37,16.37],"vocabulary|장바구니":["voc_03",18.48,19.33],"vocabulary|봉투":["voc_03",21.3,21.92],"vocabulary|영수증":["voc_03",23.87,24.61],"vocabulary|카드 단말기":["voc_03",26.29,27.64],"vocabulary|천 원권":["voc_03",29.33,30.23],"vocabulary|오천 원권":["voc_03",31.88,32.89],"vocabulary|만 원권":["voc_03",34.5,35.3],"vocabulary|오백 원":["voc_03",36.86,37.62],"vocabulary|백 원":["voc_03",39.2,39.82],"vocabulary|오십 원":["voc_03",41.31,41.94],"vocabulary|카드":["voc_03",43.46,44.13],"vocabulary|책가방":["voc_03",45.88,46.61],"vocabulary|준비물":["voc_03",48.18,48.95],"vocabulary|준비물 목록":["voc_03",50.65,51.75],"vocabulary|문구점 / 문방구":["voc_03",53.3,55.65],"vocabulary|진열대":["voc_04",0.0,0.83],"vocabulary|선반":["voc_04",2.09,2.73],"vocabulary|계산대":["voc_04",4.11,4.92],"vocabulary|품절":["voc_04",6.29,6.82],"vocabulary|재고":["voc_04",8.09,8.61],"vocabulary|어디에 있어요?":["voc_04",9.95,10.94],"vocabulary|혹시 있어요?":["voc_04",11.99,12.92],"vocabulary|이거 좀 보여 주세요.":["voc_04",14.15,15.38],"vocabulary|이거 얼마예요?":["voc_04",16.39,17.42],"vocabulary|다른 색도 있어요?":["voc_04",18.45,19.7],"vocabulary|더 작은 거 있어요?":["voc_04",20.8,22.13],"vocabulary|좀 더 싼 거 있어요?":["voc_04",23.16,24.57],"vocabulary|이거랑 저거랑 뭐가 달라요?":["voc_04",25.43,27.47],"vocabulary|이거 말고 저거 주세요.":["voc_04",28.28,29.96],"vocabulary|이걸로 할게요.":["voc_04",30.84,31.77],"vocabulary|하나 더 주세요.":["voc_04",32.71,33.65],"vocabulary|이건 빼 주세요.":["voc_04",34.53,35.46],"vocabulary|다 해서 얼마예요?":["voc_04",36.44,37.68],"vocabulary|만 원밖에 없어요.":["voc_04",38.55,39.75],"vocabulary|현금으로 낼게요.":["voc_04",40.81,41.99],"vocabulary|카드로 할게요.":["voc_04",42.89,43.91],"vocabulary|다시 해 주세요.":["voc_05",0.0,1.2],"vocabulary|거스름돈":["voc_05",3.0,3.88],"vocabulary|포장해 주세요.":["voc_05",5.81,6.76],"vocabulary|저 이거 안 샀는데요.":["voc_05",8.8,10.73],"vocabulary|저 가위도 샀는데요.":["voc_05",12.8,14.58],"vocabulary|이 펜이 잘 안 써져요.":["voc_05",16.5,17.98],"vocabulary|교환할 수 있어요?":["voc_05",19.8,21.05],"vocabulary|환불할 수 있어요?":["voc_05",22.85,24.17],"vocabulary|다시 한 번 말씀해 주세요.":["voc_05",26.23,27.94],"vocabulary|좀 천천히 말씀해 주세요.":["voc_05",29.82,32.03],"vocabulary|감사합니다. 안녕히 계세요.":["voc_05",33.99,36.12],"vocabulary|한 개":["voc_05",37.86,38.46],"vocabulary|두 자루":["voc_05",40.07,40.64],"vocabulary|세 권":["voc_05",42.21,42.74],"vocabulary|한 장":["voc_05",44.27,44.76],"vocabulary|한 세트":["voc_05",46.32,47.02],"vocabulary|사인펜":["voc_05",48.53,49.27],"vocabulary|연필 두 자루":["voc_05",50.76,51.81],"vocabulary|지우개 하나":["voc_05",53.25,54.08],"vocabulary|선물":["voc_05",55.66,56.29]};</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const prop=id=>ASSETS["MG-PRP-"+id]||"";
+const scene=id=>ASSETS[id]||ASSETS["MG-CHR-01"];
+
+const cats=[
+  ["writing","필기구","Письмо","MG-SHL-02"],
+  ["paper","공책·종이","Тетради и бумага","MG-SHL-01"],
+  ["craft","만들기","Поделки","MG-SHL-03"],
+  ["art","미술용품","Рисование","MG-SHL-03"],
+  ["gift","선물","Подарки","MG-SHL-03"]
+];
+
+const raw=[
+["pencil","연필","Карандаш",500,"writing","자루"],["eraser","지우개","Ластик",700,"writing","개"],["sharpener","연필깎이","Точилка",1200,"writing","개"],["mechanical-pencil","샤프","Механический карандаш",2000,"writing","자루","0.5mm"],["pencil-leads","샤프심","Грифели 0.5 мм",1000,"writing","통","0.5mm"],["black-pen","검은색 볼펜","Чёрная ручка",1000,"writing","자루","검은색"],["red-pen","빨간색 볼펜","Красная ручка",1000,"writing","자루","빨간색"],["highlighter","형광펜","Текстовыделитель",1500,"writing","자루"],["correction-tape","수정테이프","Корректирующая лента",2000,"writing","개"],["permanent-marker","네임펜","Перманентный маркер",1200,"writing","자루"],["pencil-case","필통","Пенал",4500,"writing","개","하늘색"],["ruler-15cm","15cm 자","Линейка 15 см",1000,"writing","개","15cm"],
+["lined-notebook","줄 공책","Тетрадь в линейку",1500,"paper","권"],["grid-notebook","칸 공책","Тетрадь с крупными клетками",1500,"paper","권"],["dictation-notebook","받아쓰기 공책","Тетрадь для диктанта",1500,"paper","권"],["school-reminder","알림장","Школьный блокнот",1800,"paper","권"],["study-notebook","종합장","Универсальная тетрадь",1700,"paper","권"],["sketchbook","스케치북","Альбом для рисования",2500,"paper","권"],["origami-assorted","색종이","Разноцветная бумага",1500,"paper","팩","여러 색"],["origami-blue","파란색 색종이","Синяя цветная бумага",1500,"paper","팩","파란색"],["pink-drawing-paper","색도화지","Розовая бумага для рисования",2000,"paper","팩","분홍색"],["a4-paper","A4 용지","Бумага A4",2000,"paper","팩","A4"],["sticky-notes","포스트잇","Стикеры для заметок",1200,"paper","개"],["letter-set","편지지 세트","Набор для письма",2000,"gift","세트"],
+["glue-stick","딱풀","Клей-карандаш",1000,"craft","개"],["liquid-glue","물풀","Жидкий клей",1200,"craft","개"],["scissors","안전가위","Детские ножницы",2500,"craft","개"],["clear-tape","테이프","Скотч",1500,"craft","개"],["double-sided-tape","양면테이프","Двусторонний скотч",2000,"craft","개"],["ruler-30cm","30cm 자","Линейка 30 см",1500,"writing","개","30cm"],["compass","컴퍼스","Циркуль",3000,"writing","개"],["protractor","각도기","Транспортир",1200,"writing","개"],["colored-pencils","색연필","Цветные карандаши",3500,"art","세트","12색"],["markers-6","6색 사인펜","Фломастеры, 6 цветов",2500,"art","세트","6색"],["markers-12","12색 사인펜","Фломастеры, 12 цветов",3500,"art","세트","12색"],["crayons","크레파스","Восковые мелки",3000,"art","세트"],
+["watercolor","물감","Акварель",3500,"art","세트"],["paintbrush","붓","Кисть",1000,"art","자루"],["palette","팔레트","Палитра",1800,"art","개"],["modeling-clay","색점토","Цветная масса для лепки",2500,"craft","세트"],["pipe-cleaners","모루","Пушистая проволока",1500,"craft","묶음"],["stickers","스티커","Наклейки",2000,"gift","장"],["birthday-card","생일 카드","Открытка",1500,"gift","장"],["gift-box","선물 상자","Подарочная коробка",2000,"gift","개"],["wrapping-paper","포장지","Упаковочная бумага",1500,"gift","장"],["ribbon","리본","Лента",1000,"gift","개"],["keyring","키링","Брелок",3500,"gift","개"],["document-folder","L자 파일","Папка-уголок",1000,"paper","개"]
+];
+const GOODS=raw.map(([id,ko,ru,price,cat,counter,attr])=>({id,ko,ru,price,cat,counter,attr:attr||""}));
+const G=Object.fromEntries(GOODS.map(g=>[g.id,g]));
+const R=(ko,ru,ids,qty=1)=>({ko,ru,ids,qty});
+
+const MISSIONS=[
+  {id:"art",ko:"미술 준비물",title:"Урок творчества",desc:"Купи материалы для поделки. Наклейки — по желанию, если хватит денег.",budget:10000,art:"MG-INT-01",out:[],
+   req:[R("색종이","Цветная бумага",["origami-blue","origami-assorted"]),R("딱풀","Клей-карандаш",["glue-stick"]),R("안전가위","Детские ножницы",["scissors"]),R("사인펜","Фломастеры",["markers-6","markers-12"])],
+   summary:[["안녕하세요. 준비물 사러 왔어요.","Здравствуйте. Я пришёл за принадлежностями."],["이거 얼마예요?","Сколько это стоит?"],["다 해서 얼마예요?","Сколько всё вместе?"],["감사합니다. 안녕히 계세요.","Спасибо, до свидания."]]},
+  {id:"soldout",ko:"품절",title:"Товар закончился",desc:"Ты снова пришёл за синей бумагой. Собери набор за 8 000 вон, найдя замену.",budget:8000,art:"MG-CHR-03",out:["origami-blue"],
+   req:[R("색종이","Цветная бумага",["origami-blue","origami-assorted"]),R("딱풀","Клей-карандаш",["glue-stick"]),R("안전가위","Детские ножницы",["scissors"]),R("사인펜","Фломастеры",["markers-6","markers-12"])],
+   summary:[["파란색 색종이 있어요?","Есть синяя цветная бумага?"],["다른 색도 있어요?","Есть другие цвета?"],["좀 더 싼 거 있어요?","Есть подешевле?"],["여섯 색짜리로 바꿔 주세요.","Замените на набор из 6 цветов."]]},
+  {id:"school",ko:"학교 준비물",title:"Снова в школу",desc:"Купи два карандаша, ластик, тетрадь в клеточки и короткую линейку.",budget:5000,art:"MG-SHL-02",out:[],
+   req:[R("연필 두 자루","Два карандаша",["pencil"],2),R("지우개 하나","Ластик",["eraser"]),R("칸 공책","Тетрадь с клетками",["grid-notebook"]),R("15cm 자","Линейка 15 см",["ruler-15cm"])],
+   summary:[["연필 두 자루 주세요.","Дайте, пожалуйста, два карандаша."],["칸 공책 한 권 주세요.","Дайте одну тетрадь в клетку."],["다시 해 주세요.","Попробуйте ещё раз (терминал)."],["저 이거 안 샀는데요.","Я это не покупал (ошибка в чеке)."]]},
+  {id:"gift",ko:"친구 생일",title:"Подарок другу",desc:"Выбери брелок или пенал и открытку. Если хочешь — попроси упаковку.",budget:8000,art:"MG-SHL-03",out:[],
+   req:[R("선물","Брелок или пенал",["keyring","pencil-case"]),R("생일 카드","Открытка",["birthday-card"])],
+   summary:[["안녕하세요. 친구 생일 선물을 사러 왔어요.","Я пришёл за подарком другу."],["네, 포장해 주세요.","Да, упакуйте, пожалуйста."],["저 생일 카드도 샀는데요.","Я ещё купил открытку."],["아니요, 가방에 넣을게요.","Нет, положу в рюкзак."]]},
+  {id:"exchange",ko:"교환",title:"Обмен неисправной ручки",desc:"Вчера ты купил ручку, но она плохо пишет. Покажи чек и договорись об обмене.",budget:0,art:"MG-END-02",out:[],req:[],
+   summary:[["어제 여기서 펜을 샀는데요.","Вчера я купил здесь ручку."],["이 펜이 잘 안 써져요.","Эта ручка плохо пишет."],["교환할 수 있어요?","Можно обменять?"],["네, 잘 써져요. 감사합니다.","Да, хорошо пишет. Спасибо."]]}
+];
+
+const phrases=[["준비물","принадлежности для урока"],["준비물 목록","список школьных принадлежностей"],["문구점 / 문방구","магазин канцтоваров"],["진열대","витрина"],["선반","полка"],["장바구니","корзина"],["계산대","касса"],["품절","товар закончился"],["재고","наличие товара"],["어디에 있어요?","Где находится?"],["혹시 있어요?","Есть ли случайно?"],["이거 좀 보여 주세요.","Покажите это, пожалуйста."],["이거 얼마예요?","Сколько стоит?"],["다른 색도 있어요?","Есть другие цвета?"],["더 작은 거 있어요?","Есть поменьше?"],["좀 더 싼 거 있어요?","Есть подешевле?"],["이거랑 저거랑 뭐가 달라요?","Чем это от того отличается?"],["이거 말고 저거 주세요.","Дайте не это, а то."],["이걸로 할게요.","Я возьму это."],["하나 더 주세요.","Ещё одну штуку."],["이건 빼 주세요.","Уберите это."],["다 해서 얼마예요?","Сколько всё вместе?"],["만 원밖에 없어요.","У меня всего 10 тысяч вон."],["현금으로 낼게요.","Оплачу наличными."],["카드로 할게요.","Оплачу картой."],["다시 해 주세요.","Попробуйте ещё раз."],["거스름돈","сдача"],["영수증","чек"],["봉투","пакет"],["포장해 주세요.","Упакуйте, пожалуйста."],["저 이거 안 샀는데요.","Я это не покупал."],["저 가위도 샀는데요.","Я ещё ножницы покупал."],["이 펜이 잘 안 써져요.","Эта ручка плохо пишет."],["교환할 수 있어요?","Можно обменять?"],["환불할 수 있어요?","Можно вернуть деньги?"],["다시 한 번 말씀해 주세요.","Повторите, пожалуйста."],["좀 천천히 말씀해 주세요.","Скажите помедленнее."],["감사합니다. 안녕히 계세요.","Спасибо, до свидания."],["한 개","одна штука"],["두 자루","два письменных предмета"],["세 권","три тетради"],["한 장","один лист"],["한 세트","один набор"]];
+const ancillary=[["basket","장바구니","Корзина"],["paper-bag","봉투","Пакет"],["receipt","영수증","Чек"],["terminal","카드 단말기","Терминал"],["note-1000","천 원권","Купюра 1 000 вон"],["note-5000","오천 원권","Купюра 5 000 вон"],["note-10000","만 원권","Купюра 10 000 вон"],["coin-500","오백 원","Монета 500 вон"],["coin-100","백 원","Монета 100 вон"],["coin-50","오십 원","Монета 50 вон"],["bank-card","카드","Карта"],["school-backpack","책가방","Рюкзак"]];
+
+let S=null,mode="support",translate=false,effects=true,shown=true,optionsRevealed=true,dictCat="all",audioCtx=null;
+const STORAGE_KEY="sks_mungu_done_v4";
+function getDoneMissions(){try{return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"))}catch(e){return new Set()}}
+function markMissionDone(id){try{const d=getDoneMissions();d.add(id);localStorage.setItem(STORAGE_KEY,JSON.stringify([...d]))}catch(e){}}
+
+// === STUDIO SPRITE AUDIO ENGINE (Zero-Drift + Composite + Speaking Indicator) ===
+const spriteCache={};
+let activeAudio=null,stopTimer=null,seqToken=0,speakingRole=null;
+
+function setSpeaking(role){
+  speakingRole=role;
+  const dlg=$("dialogueBox"),pl=$("player"),sw=$("sellerWave");
+  if(dlg)dlg.classList.toggle("speaking-seller",role==="seller");
+  if(pl)pl.classList.toggle("speaking-customer",role==="customer");
+  if(sw)sw.hidden=role!=="seller";
+}
+
+function stopVoice(){
+  seqToken++;
+  if(stopTimer){clearTimeout(stopTimer);stopTimer=null}
+  if(activeAudio){
+    try{activeAudio.pause()}catch(e){}
+    activeAudio=null;
+  }
+  setSpeaking(null);
+}
+
+function getSpriteAudio(spriteId){
+  if(!spriteCache[spriteId]){
+    const src=SPRITES[spriteId];
+    if(!src)return null;
+    const a=new Audio(src);
+    a.preload="auto";
+    spriteCache[spriteId]=a;
+  }
+  return spriteCache[spriteId];
+}
+
+function resolveSegments(ko,role){
+  const direct=AUDIO_MAP[role+"|"+ko];
+  if(direct)return [direct];
+  if(role==="customer"){
+    const tails=[" 하나 빼 주세요."," 하나 더 주세요."," 빼 주세요."];
+    for(const t of tails){
+      if(ko.endsWith(t)){
+        const item=ko.slice(0,-t.length).trim();
+        const a=AUDIO_MAP["cus_item|"+item],b=AUDIO_MAP["cus_tail|"+t.trim()];
+        if(a&&b)return [a,b];
+      }
+    }
+    const qm=ko.match(/^(.*)\s+((?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s+(?:자루|개|통|권|팩|세트|묶음|장)\s+주세요\.)$/);
+    if(qm){
+      const a=AUDIO_MAP["cus_item|"+qm[1].trim()],b=AUDIO_MAP["cus_tail|"+qm[2].trim()];
+      if(a&&b)return [a,b];
+    }
+  }
+  if(role==="vocabulary"){
+    const fallback=AUDIO_MAP["customer|"+ko]||AUDIO_MAP["seller|"+ko];
+    if(fallback)return [fallback];
+  }
+  return null;
+}
+
+function playSequence(segs,rate,role,token){
+  if(token!==seqToken)return;
+  if(!segs.length){setSpeaking(null);return}
+  const [sid,start,end]=segs[0];
+  const rest=segs.slice(1);
+  const a=getSpriteAudio(sid);
+  if(!a){warnVoice();return}
+  activeAudio=a;
+  setSpeaking(role);
+  const startPlay=()=>{
+    if(token!==seqToken)return;
+    try{
+      a.playbackRate=rate;
+      a.preservesPitch=true;
+      a.currentTime=Math.max(0,start);
+    }catch(e){}
+    const durMs=Math.max(120,((end-start)/rate)*1000+40);
+    const p=a.play();
+    if(p&&typeof p.catch==="function")p.catch(()=>{if(token===seqToken)warnVoice()});
+    stopTimer=setTimeout(()=>{
+      if(token!==seqToken)return;
+      try{a.pause()}catch(e){}
+      if(rest.length){
+        stopTimer=setTimeout(()=>playSequence(rest,rate,role,token),65);
+      }else{
+        activeAudio=null;
+        setSpeaking(null);
+      }
+    },durMs);
+  };
+  if(a.readyState>=1)startPlay();
+  else a.addEventListener("loadedmetadata",startPlay,{once:true});
+}
+
+function synth(ko,rate=1,role="seller"){
+  stopVoice();
+  const note=$("audioNote");
+  if(note)note.textContent="";
+  const segs=resolveSegments(ko,role);
+  if(!segs){warnVoice();return}
+  playSequence(segs,rate,role,++seqToken);
+}
+
+function warnVoice(){
+  setSpeaking(null);
+  if(S){shown=true;renderDialogue()}
+  const note=$("audioNote");
+  if(note)note.textContent="Запись для этой реплики недоступна. Показан текст.";
+}
+
+// === SOFT PLEASANT SHOP SOUND EFFECTS ===
+function fx(type){
+  if(!effects)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx??=new AC();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const now=audioCtx.currentTime;
+    const tone=(freq,delay,dur,vol,wave="triangle")=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=wave;o.frequency.value=freq;
+      g.gain.setValueAtTime(.0001,now+delay);
+      g.gain.linearRampToValueAtTime(vol,now+delay+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,now+delay+dur);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(now+delay);o.stop(now+delay+dur+.02);
+    };
+    if(type==="bell"){tone(880,0,.28,.045,"sine");tone(1318.5,.11,.36,.04,"sine")}
+    else if(type==="scan"){tone(1046.5,0,.09,.03,"triangle")}
+    else if(type==="pay"){tone(659.25,0,.14,.035,"sine");tone(880,.09,.16,.035,"sine");tone(1174.66,.18,.28,.04,"sine")}
+    else if(type==="success"){tone(523.25,0,.22,.035,"sine");tone(659.25,.09,.24,.035,"sine");tone(783.99,.18,.28,.035,"sine");tone(1046.5,.28,.45,.045,"sine")}
+  }catch(e){}
+}
+
+const nums=["","한","두","세","네","다섯","여섯","일곱","여덟","아홉","열"];
+function quantity(g,q){return (nums[q]||String(q))+" "+g.counter}
+function nko(n){
+  if(n===0)return "영";
+  let str="",ds=["","일","이","삼","사","오","육","칠","팔","구"],us=["","십","백","천"];
+  if(n>=10000){let a=Math.floor(n/10000);str+=(a===1?"":ds[a])+"만";n%=10000}
+  for(let i=3;i>=0;i--){let d=Math.floor(n/10**i)%10;if(d)str+=(d===1&&i>0?"":ds[d])+us[i]}
+  return str;
+}
+const line=(g,q)=>g.ko+" "+quantity(g,q)+" 주세요.";
+const sum=()=>S.basket.reduce((t,b)=>t+G[b.id].price*b.qty,0)+(S.wrap?500:0);
+const countFor=r=>S.basket.filter(b=>r.ids.includes(b.id)).reduce((n,b)=>n+b.qty,0);
+const complete=()=>S.mission.req.every(r=>countFor(r)===r.qty);
+
+// Realistic kid wallet breakdown (so kids can actually count bills & coins!)
+function money(b){
+  if(b===10000)return {10000:0,5000:1,1000:4,500:2,100:0,50:0};
+  if(b===8000)return {10000:0,5000:1,1000:2,500:2,100:0,50:0};
+  if(b===5000)return {10000:0,5000:0,1000:4,500:2,100:0,50:0};
+  let a={10000:0,5000:0,1000:0,500:0,100:0,50:0};
+  for(let x of [10000,5000,1000,500,100,50]){a[x]=Math.floor(b/x);b%=x}
+  return a;
+}
+const moneyAsset={10000:"note-10000",5000:"note-5000",1000:"note-1000",500:"coin-500",100:"coin-100",50:"coin-50"};
+function tender(){return Object.entries(S.cash).reduce((n,[k,q])=>n+Number(k)*q,0)}
+
+function respond(ko,ru,player="",phase=null,art=null){
+  if(phase)S.phase=phase;
+  if(art)S.art=art;
+  S.ko=ko;S.ru=ru;S.player=player;
+  shown=!(mode==="listen");
+  optionsRevealed=!(mode==="listen");
+  render();
+  synth(ko,1,"seller");
+}
+
+function start(i){
+  S={i,mission:MISSIONS[i],phase:i===4?"ex-welcome":"welcome",art:i===4?"MG-END-02":"MG-INT-01",basket:[],cat:"all",selected:null,qty:1,soldoutSeen:false,method:"",cash:{},tender:0,change:0,paid:false,cardFailed:false,wrap:false,wrapOffered:false,receiptFixed:false,packedFixed:false,exchange:null,ko:i===4?"어서 와. 무슨 일이야?":"어서 와! 오늘은 뭐 찾고 있어?",ru:i===4?"Привет! Что случилось?":"Привет! Что сегодня ищешь?",player:""};
+  $("intro").hidden=true;$("game").hidden=false;$("home").hidden=false;
+  shown=mode!=="listen";
+  optionsRevealed=mode!=="listen";
+  render();fx("bell");synth(S.ko,1,"seller");
+}
+
+function setCat(cat){
+  S.cat=cat;S.selected=null;
+  const c=cats.find(x=>x[0]===cat);
+  let ko=c?"여기 있어. 천천히 골라 봐.":"천천히 골라 봐.",ru=c?"Здесь "+c[2].toLowerCase()+". Выбирай не спеша.":"Выбирай не спеша.";
+  respond(ko,ru,c?({writing:"필기구",paper:"공책이랑 종이",craft:"만들기 재료",art:"미술용품",gift:"선물"}[cat]+" 어디에 있어요?"):"","browse",c?c[3]:"MG-INT-01");
+}
+
+function selectGood(id){
+  S.selected=id;S.qty=1;let g=G[id];
+  if(S.mission.out.includes(id))respond("미안, 파란색은 다 나갔어. 다른 색은 어때?","Извини, синяя бумага закончилась. Как насчёт другого цвета?","파란색 색종이 있어요?","out","MG-CHR-03");
+  else respond("응, 이거? 몇 "+g.counter+" 필요해?","Вот это? Сколько нужно?","이거 좀 보여 주세요.","inspect",cats.find(x=>x[0]===g.cat)[3]);
+}
+
+function addGood(){
+  let g=G[S.selected];if(!g)return;
+  if(S.mission.out.includes(g.id)){selectGood(g.id);return}
+  let match=S.basket.find(b=>b.id===g.id);
+  if(match)match.qty=Math.min(10,match.qty+S.qty);else S.basket.push({id:g.id,qty:S.qty});
+  fx("scan");let req=line(g,S.qty);S.selected=null;
+  respond("응, 여기 있어. 더 필요한 거 있어?","Вот. Нужно что-нибудь ещё?",req,"browse","MG-CHR-01");
+}
+
+function removeGood(id){
+  let g=G[id];S.basket=S.basket.filter(b=>b.id!==id);
+  respond("알았어. 이건 뺄게.","Хорошо, уберу это.",g.ko+" 빼 주세요.","browse","MG-CHR-01");
+}
+
+function setQty(q){S.qty=Math.max(1,Math.min(10,q));render()}
+
+function checkout(){
+  if(S.i===1&&!S.soldoutSeen){respond("파란색 색종이를 찾는 거였지? 먼저 확인해 볼까?","Ты искал синюю бумагу, помнишь? Сначала проверь наличие.","다 해서 얼마예요?","browse","MG-CHR-02");S.cat="paper";render();return}
+  if(!complete()){respond("준비물 목록을 다시 봐 봐. 빠진 게 있거나 개수가 다르네.","Проверь список: чего-то не хватает или количество не совпадает.","다 해서 얼마예요?","browse","MG-CHR-02");return}
+  if(sum()>S.mission.budget){respond("돈이 부족하네. 더 싼 거로 바꿀까? 필요 없는 건 뺄 수도 있어.","Не хватает денег. Заменим на более дешёвое? Можно убрать лишнее.","다 해서 얼마예요?","budget","MG-CHR-03");return}
+  if(S.i===3&&!S.wrapOffered){S.wrapOffered=true;respond("선물 포장해 줄까? 포장은 오백 원이야.","Упаковать подарок? Упаковка — 500 вон.","다 해서 얼마예요?","gift-wrap","MG-PAY-01");return}
+  respond("다 해서 "+nko(sum())+" 원이야. 어떻게 결제할 거야?","Всё вместе "+won(sum())+". Как оплатишь?","다 해서 얼마예요?","checkout","MG-PAY-01");
+}
+
+function chooseWrap(yes){
+  S.wrap=yes;
+  if(sum()>S.mission.budget){S.wrap=false;respond("포장하면 돈이 부족하니까 포장 없이 할까?","С упаковкой денег не хватит. Без упаковки?","포장해 주세요.","budget","MG-CHR-03");return}
+  checkout();
+}
+
+function cheaper(){S.selected="markers-6";S.qty=1;respond("여섯 색짜리는 이천오백 원이야.","Набор на шесть цветов — 2 500 вон.","좀 더 싼 거 있어요?","replace","MG-CHR-01")}
+function replaceMarkers(){S.basket=S.basket.filter(b=>b.id!=="markers-12"&&b.id!=="markers-6");S.basket.push({id:"markers-6",qty:1});S.selected=null;respond("좋아. 여섯 색짜리로 바꿨어.","Хорошо, заменила набор на 6 цветов.","여섯 색짜리로 바꿔 주세요.","browse","MG-CHR-01")}
+
+function choosePay(method){
+  S.method=method;S.cash={};
+  if(method==="cash")respond("현금으로 낼 거야? 여기 줘.","Наличными? Передай деньги.","현금으로 낼게요.","cash","MG-PAY-01");
+  else respond("카드를 단말기에 대 줘.","Приложи карту к терминалу.","카드로 할게요.","card","MG-PAY-01");
+}
+
+function cashClick(v){let avail=money(S.mission.budget)[v];S.cash[v]=((S.cash[v]||0)+1)%(avail+1);render()}
+function cashReset(){S.cash={};render()}
+
+function payCash(){
+  if(tender()<sum()){respond("돈이 조금 모자라. 다시 확인해 봐.","Денег немного не хватает. Проверь ещё раз.","여기요.","cash","MG-CHR-03");return}
+  S.paid=true;S.tender=tender();S.change=S.tender-sum();fx("pay");
+  if(S.change===0)receiptFlow();
+  else respond("거스름돈 "+nko(S.change)+" 원이야.","Сдача "+won(S.change)+".","여기 "+nko(S.tender)+" 원이요.","change","MG-PAY-01");
+}
+
+function payCard(){
+  if(S.i===2&&!S.cardFailed){S.cardFailed=true;respond("어? 결제가 안 됐네. 다시 해 볼까?","Ой, оплата не прошла. Попробуем ещё раз?","","card-retry","MG-CHR-03");return}
+  S.paid=true;S.tender=sum();S.change=0;fx("pay");receiptFlow();
+}
+
+function changeAnswer(n){
+  if(n!==S.change){respond("아니야. "+nko(S.change)+" 원이야. 다시 들어 봐.","Нет. Послушай сумму ещё раз.","","change","MG-CHR-03");return}
+  receiptFlow();
+}
+
+function receiptFlow(){respond("결제됐어. 영수증 확인해 봐.","Оплата прошла. Проверь чек.","","receipt","MG-PAY-01")}
+function fixReceipt(){S.receiptFixed=true;respond("아, 잘못 적었네. 미안. 다시 줄게.","Ой, ошиблась. Извини, вот исправленный чек.","저 이거 안 샀는데요.","receipt","MG-CHR-03")}
+function takeReceipt(){
+  if(S.i===2&&!S.receiptFixed){respond("영수증 잘 확인해 봐.","Хорошо проверь чек.","","receipt","MG-PAY-01");return}
+  respond("봉투 필요해?","Пакет нужен?","","bag","MG-PAY-01");
+}
+
+function bag(yes){
+  S.bag=yes;
+  if(S.i===3&&!S.packedFixed){respond("여기 선물이야.","Вот твой подарок.",yes?"네, 봉투 주세요.":"가방에 넣을게요.","missing","MG-PAY-02");return}
+  respond("여기 있어. 내일 학교 잘 다녀와!","Вот. Удачи завтра в школе!",yes?"네, 봉투 주세요.":"아니요, 가방에 넣을게요.","bye","MG-PAY-02");
+}
+
+function fixMissing(){S.packedFixed=true;respond("아, 카드가 빠졌네. 미안! 여기 있어.","Ой, открытку забыла. Извини, вот она!","저 생일 카드도 샀는데요.","bye","MG-PAY-02")}
+function finish(){markMissionDone(S.mission.id);respond("그래, 잘 가!","До встречи!","감사합니다. 안녕히 계세요.","finish","MG-END-01");fx("success")}
+
+function exchangeStart(){respond("어떤 거 샀어? 어디가 이상해?","Что ты купил? В чём проблема?","어제 여기서 펜을 샀는데요.","ex-problem","MG-END-02")}
+function exchangeProblem(){respond("아, 그렇구나. 영수증 있어?","Понятно. У тебя есть чек?","이 펜이 잘 안 써져요.","ex-receipt","MG-END-02")}
+function exchangeReceipt(){respond("확인했어. 같은 걸로 바꿔 줄까, 다른 색으로 줄까?","Проверила. Заменить на такую же или на другой цвет?","네, 여기 있어요.","ex-select","MG-CHR-01")}
+function exchangePick(id){S.exchange=id;respond("여기 새 펜이야. 한번 써 봐.","Вот новая ручка. Попробуй написать.",G[id].ko+"으로 바꿔 주세요.","ex-test","MG-END-02")}
+function exchangeFinish(){markMissionDone(S.mission.id);respond("잘 써지지? 다음에 또 와!","Теперь хорошо пишет? Приходи ещё!","네, 잘 써져요. 감사합니다.","finish","MG-CHR-01");fx("success")}
+
+function el(tag,cls,text){let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function button(label,run,cls=""){let b=el("button",cls,label);b.type="button";b.onclick=run;return b}
+function img(src,alt=""){let i=document.createElement("img");i.src=src;i.alt=alt;return i}
+
+function action(ko,ru,run,primary=false){
+  let r=el("div","actionLine");
+  let b=button(mode==="improv"?ru:ko,run,primary?"primary":"");
+  if(mode!=="improv")b.append(el("small","",ru));
+  let sayBtn=button("♪",()=>synth(ko,1,"customer"),"soft");
+  sayBtn.setAttribute("aria-label","Послушать "+ko);
+  r.append(b,sayBtn);
+  return r;
+}
+
+function actions(...xs){
+  if(mode==="listen"&&!optionsRevealed){
+    const gate=el("div","listenGate");
+    gate.append(
+      el("p","","🎤 Сначала ответь продавщице вслух по-корейски, затем открой варианты, чтобы проверить себя."),
+      button("Показать варианты ответа",()=>{optionsRevealed=true;render()},"primary")
+    );
+    return gate;
+  }
+  let a=el("div","actions");a.append(...xs);return a;
+}
+
+function hint(text){return el("div","hint",text)}
+
+// Checklist with instant pronunciation button on every item!
+function checklist(){
+  let c=el("div","checklist");
+  for(const r of S.mission.req){
+    let v=countFor(r),x=el("div","check "+(v===r.qty?"pass":""));
+    let t=el("div","checkText");
+    t.append(el("b","",(v===r.qty?"✓ ":"○ ")+r.ko),el("span","",r.ru+" · "+v+"/"+r.qty));
+    let say=button("♪",()=>synth(r.ko,1,"vocabulary"),"soft miniSay");
+    say.setAttribute("aria-label","Послушать "+r.ko);
+    x.append(t,say);
+    c.append(x);
+  }
+  return c;
+}
+
+function itemCard(g,fn,empty=false){
+  let b=button("",fn,"product");
+  b.append(img(prop(g.id),g.ru),el("b","",g.ko),el("small","",g.ru),el("span","price",won(g.price)));
+  if(empty)b.append(el("span","stock","품절"));
+  return b;
+}
+
+function tabs(current,fn,all=true){
+  let d=el("div","tabs");
+  let ls=all?[["all","전체","Все"],...cats]:cats;
+  for(let c of ls)d.append(button(c[1]+" · "+c[2],()=>fn(c[0]),c[0]===current?"soft selected":""));
+  return d;
+}
+
+function basketUI(){
+  let outer=el("div","section");
+  outer.append(el("h3","","Корзина · 장바구니"));
+  let b=el("div","basket");
+  if(!S.basket.length)b.append(el("p","small","Пока пусто."));
+  for(let row of S.basket){
+    let g=G[row.id],r=el("div","basketItem"),label=el("div");
+    label.append(el("b","",g.ko),el("small","",quantity(g,row.qty)+" · "+won(g.price*row.qty)));
+    let buttons=el("div","flex");
+    buttons.append(
+      button("−",()=>{if(row.qty<=1)removeGood(row.id);else{row.qty--;respond("한 개 뺐어.","Убрала одну штуку.",g.ko+" 하나 빼 주세요.","browse","MG-CHR-01")}}),
+      button("+",()=>{if(row.qty<10){row.qty++;respond("하나 더 넣었어.","Добавила ещё одну штуку.",g.ko+" 하나 더 주세요.","browse","MG-CHR-01")}}),
+      button("×",()=>removeGood(row.id),"danger")
+    );
+    r.append(img(prop(g.id),g.ru),label,buttons);
+    b.append(r);
+  }
+  outer.append(b);
+  let total=el("div","total");
+  total.append(el("span","","Всего · 합계"),el("strong",sum()>S.mission.budget?"danger":"",won(sum())));
+  outer.append(total,action("다 해서 얼마예요?","Сколько всё вместе?",checkout,true));
+  return outer;
+}
+
+function renderDialogue(){
+  if(!S)return;
+  const pl=$("player");
+  pl.onclick=()=>S&&S.player&&synth(S.player,1,"customer");
+  pl.hidden=!S.player;
+  pl.replaceChildren(el("span","","Ты · "+S.player),el("span","small","♪"));
+  $("reply").textContent=shown?S.ko:"🔊 Сначала послушай реплику";
+  $("reveal").hidden=shown;
+  $("translation").textContent=S.ru;
+  $("translation").hidden=!(translate||mode==="learn")||!shown;
+}
+
+function render(){
+  if(!S)return;
+  let m=S.mission;
+  $("missionTitle").textContent=m.ko+" · "+m.title;
+  $("missionDesc").textContent=m.desc;
+  $("wallet").hidden=S.i===4;
+  $("balance").textContent=won(m.budget-sum());
+  $("balance").classList.toggle("danger",sum()>m.budget);
+  let sc=$("scene");
+  if(sc.getAttribute("src")!==scene(S.art)){sc.src=scene(S.art);sc.classList.remove("sceneFade");void sc.offsetWidth;sc.classList.add("sceneFade")}
+  $("sceneLabel").textContent=S.phase.startsWith("ex-")?"교환 · обмен":(["checkout","cash","card","card-retry","receipt","change","bag","missing","gift-wrap"].includes(S.phase)?"계산대 · касса":"문구점 · магазин");
+  renderDialogue();
+
+  let phases=["welcome","list","browse","inspect","out","budget","replace"],idx=S.phase==="welcome"||S.phase==="list"?0:phases.includes(S.phase)?1:["checkout","cash","card","card-retry","change","gift-wrap"].includes(S.phase)?2:["receipt","bag","missing"].includes(S.phase)?3:4;
+  if(S.phase.startsWith("ex-"))idx=S.phase==="ex-welcome"?0:S.phase==="ex-problem"||S.phase==="ex-receipt"?1:S.phase==="ex-select"?2:3;
+  let names=S.i===4?["1. Объясни","2. Покажи чек","3. Выбери замену","4. Проверь","5. Заверши"]:["1. Войди","2. Собери","3. Оплати","4. Забери","5. Заверши"];
+  $("steps").replaceChildren(...names.map((n,i)=>el("div","step "+(i===idx?"active":i<idx?"done":""),n)));
+
+  let p=$("activity");p.replaceChildren();let ph=S.phase;
+
+  if(ph==="welcome"){
+    p.append(hint("Поздоровайся и объясни, зачем пришёл."),actions(S.i===3?action("안녕하세요. 친구 생일 선물을 사러 왔어요.","Здравствуйте. Я пришёл за подарком другу на день рождения.",()=>respond("어떤 선물을 찾고 있어? 천천히 골라 봐.","Какой подарок ищешь? Выбирай не спеша.","안녕하세요. 친구 생일 선물을 사러 왔어요.","browse","MG-CHR-01"),true):action("안녕하세요. 준비물 사러 왔어요.","Здравствуйте. Я пришёл за школьными принадлежностями.",()=>respond("준비물 목록 있어?","У тебя есть список принадлежностей?","안녕하세요. 준비물 사러 왔어요.","list","MG-CHR-01"),true)));
+    return;
+  }
+  if(ph==="list"){
+    p.append(hint("Покажи продавщице список и прочитай его. Нажми ♪ рядом со словом, чтобы послушать."),el("h3","","준비물 목록"),checklist(),actions(action("네, 여기 있어요.","Да, вот список.",()=>respond("좋아, 선반을 같이 봐 보자.","Хорошо, давай посмотрим полки.","네, 여기 있어요.","browse","MG-CHR-02"),true)));
+    return;
+  }
+  if(["browse","inspect","out","budget","replace"].includes(ph)){
+    p.append(hint(ph==="browse"?"Выбери отдел и товар. Для покупки сначала произнеси фразу.":ph==="inspect"?"Уточни цену, характеристики и количество.":ph==="out"?"Попроси другой цвет или вариант.":ph==="budget"?"В корзине не хватает денег. Выбери более дешёвый вариант или убери лишнее.":"Подтверди замену фломастеров."),checklist());
+    if(ph==="inspect"){
+      let g=G[S.selected],d=el("div","detail"),right=el("div");
+      right.append(el("h2","",g.ko),el("p","",g.ru),el("p","",g.attr||""),el("p","price",won(g.price)));
+      let qt=el("div","qty");qt.append(button("−",()=>setQty(S.qty-1)),el("strong","",quantity(g,S.qty)),button("+",()=>setQty(S.qty+1)));
+      right.append(qt,el("p","price","За выбранное: "+won(g.price*S.qty)));
+      d.append(img(prop(g.id),g.ru),right);
+      p.append(d,actions(action("이거 얼마예요?","Сколько это стоит?",()=>respond("하나에 "+nko(g.price)+" 원이야.","Цена за один товар "+won(g.price)+".","이거 얼마예요?","inspect")),action(line(g,S.qty),g.ru+" · "+S.qty+" шт.",addGood,true)));
+      let alt=g.id==="markers-12"?"markers-6":g.id==="ruler-30cm"?"ruler-15cm":g.id==="black-pen"?"red-pen":g.id==="red-pen"?"black-pen":g.id==="origami-assorted"?"origami-blue":g.id==="origami-blue"?"origami-assorted":g.id==="glue-stick"?"liquid-glue":g.id==="liquid-glue"?"glue-stick":null;
+      if(alt)p.append(actions(action("다른 것도 있어요?","Есть другой вариант?",()=>{if(S.mission.out.includes(alt)){selectGood(alt);return}S.selected=alt;S.qty=1;respond(G[alt].ko+"도 있어. 이건 어때?","Есть ещё "+G[alt].ru+". Как насчёт него?","다른 것도 있어요.","inspect","MG-CHR-01")}),action("이거랑 저거랑 뭐가 달라요?","Чем отличаются?",()=>respond("이건 "+nko(g.price)+" 원이고, 다른 건 "+nko(G[alt].price)+" 원이야.","Этот стоит "+won(g.price)+", а другой — "+won(G[alt].price)+".","이거랑 저거랑 뭐가 달라요?","inspect","MG-CHR-01"))));
+      if(g.id==="pencil-leads")p.append(actions(action("0.7밀리도 있어요?","Есть 0,7 мм?",()=>respond("미안, 지금은 0.5밀리밖에 없어.","Извини, сейчас только 0,5 мм.","0.7밀리도 있어요?","inspect","MG-CHR-03"))));
+      p.append(button("← К полкам",()=>setCat(g.cat),"soft"));
+    }
+    if(ph==="out"){
+      S.soldoutSeen=true;
+      p.append(actions(action("다른 색도 있어요?","Есть другие цвета?",()=>respond("응, 여러 가지 색이 있는 색종이가 있어.","Да, есть разноцветная бумага.","다른 색도 있어요?","out","MG-CHR-02")),action("그럼 이 색종이 주세요.","Тогда дайте эту бумагу.",()=>{S.selected="origami-assorted";S.qty=1;addGood()},true),button("← К полкам",()=>setCat("paper"),"soft")));
+    }
+    if(ph==="budget"){
+      let a=[];
+      if(S.basket.some(b=>b.id==="markers-12"))a.push(action("좀 더 싼 거 있어요?","Есть подешевле?",cheaper,true));
+      for(let row of S.basket.filter(b=>!m.req.some(r=>r.ids.includes(b.id))))a.push(action(G[row.id].ko+" 빼 주세요.","Убрать "+G[row.id].ru,()=>removeGood(row.id)));
+      a.push(button("← Изменить корзину",()=>setCat("all"),"soft"));
+      p.append(actions(...a));
+    }
+    if(ph==="replace"){
+      let d=el("div","detail");d.append(img(prop("markers-6"),"Фломастеры, 6 цветов"),el("h3","","6색 사인펜 · 2 500원"));
+      p.append(d,actions(action("여섯 색짜리로 바꿔 주세요.","Замените на набор из шести цветов.",replaceMarkers,true)));
+    }
+    if(ph==="browse"){
+      p.append(el("h3","","Выбери полку · 진열대"),tabs(S.cat,setCat));
+      let g=el("div","products");
+      let list=S.cat==="all"?GOODS.filter(x=>m.req.some(r=>r.ids.includes(x.id))||["stickers","wrapping-paper","gift-box"].includes(x.id)):GOODS.filter(x=>x.cat===S.cat);
+      for(let x of list)g.append(itemCard(x,()=>selectGood(x.id),m.out.includes(x.id)));
+      p.append(g);
+    }
+    p.append(basketUI());
+    return;
+  }
+  if(ph==="gift-wrap"){
+    p.append(hint("Выбери, нужна ли подарочная упаковка."),exAsset("gift-box","Подарок"),actions(action("네, 포장해 주세요.","Да, упакуйте, пожалуйста.",()=>chooseWrap(true),true),action("아니요, 괜찮아요.","Нет, спасибо.",()=>chooseWrap(false))));
+    return;
+  }
+  if(ph==="checkout"){
+    p.append(hint("Как будешь платить?"),receipt(false),actions(action("현금으로 낼게요.","Оплачу наличными.",()=>choosePay("cash"),true),action("카드로 할게요.","Оплачу картой.",()=>choosePay("card")),button("← Изменить покупки",()=>setCat("all"),"soft")));
+    return;
+  }
+  if(ph==="cash"){
+    p.append(hint("Нажимай на купюры и монеты, чтобы собрать сумму. Можно заплатить без сдачи или получить сдачу."));
+    let d=el("div","paybox");d.append(el("h3","","현금 · Наличные"));
+    let cg=el("div","cashGrid");
+    for(let [v,q] of Object.entries(money(m.budget)).filter(x=>x[1]>0).sort((a,b)=>b[0]-a[0])){
+      let b=button("",()=>cashClick(Number(v)),S.cash[v]?"selected":"");
+      b.append(img(prop(moneyAsset[v]),won(Number(v))),el("span","",won(Number(v))+" × "+(S.cash[v]||0)+"/"+q));
+      cg.append(b);
+    }
+    let row=el("div","flex");
+    row.append(el("strong","","Передано: "+won(tender())),el("span","small","К оплате: "+won(sum())));
+    if(tender()>0)row.append(button("Сбросить",cashReset,"soft"));
+    d.append(cg,row);
+    p.append(d,actions(action(tender()?"여기 "+nko(tender())+" 원이요.":"여기 있어요.","Передать выбранные деньги",payCash,true),button("Другой способ оплаты",()=>respond("어떻게 결제할 거야?","Как оплатишь?","","checkout","MG-PAY-01"))));
+    return;
+  }
+  if(ph==="card"||ph==="card-retry"){
+    p.append(hint(ph==="card"?"Приложи учебную карту к терминалу.":"Терминал не принял платёж. Выбери реакцию."));
+    let d=el("div","paybox"),f=el("div","flex");f.style.justifyContent="center";
+    f.append(img(prop("bank-card"),"Учебная карта"),img(prop("terminal"),"Платёжный терминал"));
+    d.append(f,el("p","","К оплате: "+won(sum())));
+    p.append(d,actions(ph==="card"?button("카드를 대기 · Приложить карту",payCard,"primary"):action("다시 해 주세요.","Попробуйте ещё раз.",payCard,true),action("현금으로 낼게요.","Оплачу наличными.",()=>choosePay("cash"))));
+    return;
+  }
+  if(ph==="change"){
+    p.append(hint("Послушай сумму сдачи и выбери её."));
+    let d=el("div","paybox");d.append(el("h3","","거스름돈"),el("p","","Передано: "+won(S.tender)),el("p","","Покупки: "+won(sum())));
+    p.append(d);
+    let opts=S.i%2===0?[S.change+500,S.change,S.change+1000]:[S.change+1000,S.change+500,S.change];
+    p.append(actions(...opts.map(n=>button(won(n),()=>changeAnswer(n)))));
+    return;
+  }
+  if(ph==="receipt"){
+    p.append(hint(S.i===2&&!S.receiptFixed?"Внимательно проверь каждую строку чека. Всё ли сходится с твоей покупкой?":"Проверь чек и забери покупку."),receipt(S.i===2&&!S.receiptFixed));
+    if(S.i===2&&!S.receiptFixed)p.append(actions(action("저 이거 안 샀는데요.","Я это не покупал.",fixReceipt,true),action("네, 맞아요.","Да, верно.",takeReceipt)));
+    else p.append(actions(action("영수증 주세요.","Дайте чек, пожалуйста.",takeReceipt,true),action("아니요, 괜찮아요.","Нет, спасибо.",takeReceipt)));
+    return;
+  }
+  if(ph==="bag"){
+    let d=el("div","paybox");d.append(img(prop("paper-bag"),"Пакет"));
+    p.append(hint("Нужен ли тебе пакет?"),d,actions(action("네, 봉투 주세요.","Да, пакет, пожалуйста.",()=>bag(true),true),action("아니요, 가방에 넣을게요.","Нет, положу в рюкзак.",()=>bag(false))));
+    return;
+  }
+  if(ph==="missing"){
+    p.append(hint("Проверь покупку: продавщица забыла положить открытку."),receipt(false),actions(action("저 생일 카드도 샀는데요.","Я ещё купил открытку.",fixMissing,true)));
+    return;
+  }
+  if(ph==="bye"){
+    p.append(hint("Миссия выполнена. Поблагодари продавщицу."),actions(action("감사합니다. 안녕히 계세요.","Спасибо, до свидания.",finish,true)));
+    return;
+  }
+  if(ph==="ex-welcome"){
+    p.append(hint("Ты вернулся в магазин с ручкой, которая плохо пишет."),exAsset("black-pen","Вчерашняя ручка"),actions(action("어제 여기서 펜을 샀는데요.","Вчера я купил здесь ручку.",exchangeStart,true)));
+    return;
+  }
+  if(ph==="ex-problem"){
+    p.append(hint("Объясни, что не так."),exAsset("black-pen","Ручка плохо пишет"),actions(action("이 펜이 잘 안 써져요.","Ручка плохо пишет.",exchangeProblem,true),action("교환할 수 있어요?","Можно обменять?",exchangeProblem)));
+    return;
+  }
+  if(ph==="ex-receipt"){
+    p.append(hint("Для этого учебного обмена у тебя есть чек."),exAsset("receipt","영수증"),actions(action("네, 여기 있어요.","Да, вот чек.",exchangeReceipt,true)));
+    return;
+  }
+  if(ph==="ex-select"){
+    p.append(hint("Выбери ручку за ту же цену и попроси заменить товар."));
+    let g=el("div","products");for(let id of ["black-pen","red-pen"])g.append(itemCard(G[id],()=>exchangePick(id)));
+    p.append(g);return;
+  }
+  if(ph==="ex-test"){
+    p.append(hint("Проверь новую ручку."),exAsset(S.exchange,"Новая ручка"),actions(action("네, 잘 써져요. 감사합니다.","Да, хорошо пишет. Спасибо.",exchangeFinish,true)));
+    return;
+  }
+  if(ph==="finish"){
+    let e=el("div","end");
+    e.append(
+      img(prop(S.i===4?S.exchange:"school-backpack"),S.i===4?"Новая ручка":"Рюкзак"),
+      el("h2","",S.i===4?"교환 성공!":S.i===3?"친구 선물을 샀어요!":"준비물 다 챙겼어요!"),
+      el("p","",S.i===4?"Ты смог объяснить проблему и обменять товар.":"Все необходимые покупки сделаны. Остаток "+won(m.budget-sum())+".")
+    );
+    if(S.i!==4)e.append(checklist());
+    if(m.summary&&m.summary.length){
+      let scCard=el("div","summaryCard");
+      scCard.append(el("h4","","Ключевые фразы этой миссии · 오늘의 표현"));
+      let sl=el("div","summaryList");
+      for(const [ko,ru] of m.summary){
+        let row=el("div","summaryRow"),txt=el("div");
+        txt.append(el("b","",ko),el("small","",ru));
+        row.append(txt,button("♪",()=>synth(ko,1,"customer"),"soft miniSay"));
+        sl.append(row);
+      }
+      scCard.append(sl);
+      e.append(scCard);
+    }
+    let f=el("div","flex");
+    f.append(button("Следующая миссия →",()=>start((S.i+1)%MISSIONS.length),"primary"),button("Повторить",()=>start(S.i)),button("К миссиям",goHome,"soft"));
+    e.append(f);
+    p.append(e);
+  }
+}
+
+// Receipt WITHOUT red spoiler highlight on the wrong item!
+function receipt(wrong=false){
+  let b=el("div","receipt");
+  b.append(el("h3","","문구점 · 영수증"));
+  for(let r of S.basket){
+    let g=G[r.id],l=el("div","receiptLine");
+    l.append(el("span","",g.ko+" × "+r.qty),el("span","",won(g.price*r.qty)));
+    b.append(l);
+  }
+  if(S.wrap){let l=el("div","receiptLine");l.append(el("span","","선물 포장"),el("span","",won(500)));b.append(l)}
+  let extra=wrong?GOODS.find(g=>!S.basket.some(b=>b.id===g.id)):null;
+  if(extra){let l=el("div","receiptLine");l.append(el("span","",extra.ko+" × 1"),el("span","",won(extra.price)));b.append(l)}
+  let total=el("div","receiptLine totalrow");
+  total.append(el("span","","합계"),el("span","",won(sum()+(extra?extra.price:0))));
+  b.append(total);
+  if(S.paid){
+    let l=el("div","receiptLine");l.append(el("span","","결제 수단"),el("span","",S.method==="cash"?"현금":"카드"));b.append(l);
+    if(S.method==="cash"){let r=el("div","receiptLine");r.append(el("span","","거스름돈"),el("span","",won(S.change)));b.append(r)}
+  }
+  return b;
+}
+
+function exAsset(id,caption){let d=el("div","paybox");d.append(img(prop(id),caption),el("p","",caption));return d}
+
+function renderHome(){
+  const done=getDoneMissions();
+  $("progressPill").textContent="★ Пройдено миссий: "+done.size+" / "+MISSIONS.length;
+  const mc=$("missionCards");mc.replaceChildren();
+  for(let i=0;i<MISSIONS.length;i++){
+    let m=MISSIONS[i],isDone=done.has(m.id);
+    let b=button("",()=>start(i),"missionCard"+(isDone?" completed":""));
+    b.append(img(scene(m.art),m.title),el("b","",m.ko),el("span","",m.title),el("small","",m.budget?won(m.budget):"Учебный обмен"));
+    if(isDone)b.append(el("span","doneBadge","✓ Пройдено"));
+    mc.append(b);
+  }
+}
+
+function goHome(){stopVoice();S=null;$("intro").hidden=false;$("game").hidden=true;$("home").hidden=true;renderHome()}
+
+function renderDictTabs(){
+  let dt=$("dictTabs");dt.replaceChildren();
+  for(let c of [["all","전체"],...cats.map(x=>[x[0],x[1]]),["cash","계산"],["phrases","Фразы"]]){
+    dt.append(button(c[1],()=>{dictCat=c[0];renderDictTabs();dictRender()},c[0]===dictCat?"soft selected":"soft"));
+  }
+}
+
+function dictRender(){
+  let q=$("search").value.toLowerCase().trim(),l=$("dictList");
+  l.replaceChildren();
+  let entries=GOODS.map(g=>({id:g.id,ko:g.ko,ru:g.ru,cat:g.cat})).concat(ancillary.map(([id,ko,ru])=>({id,ko,ru,cat:"cash"})),phrases.map(([ko,ru])=>({ko,ru,cat:"phrases"})));
+  for(let v of entries.filter(x=>(dictCat==="all"||x.cat===dictCat)&&(!q||(x.ko+" "+x.ru).toLowerCase().includes(q)))){
+    let d=el("div","dictItem "+(!v.id?"phrase":""));
+    if(v.id)d.append(img(prop(v.id),v.ru));
+    let t=el("div");t.append(el("b","",v.ko),el("small","",v.ru));
+    d.append(t,button("♪",()=>synth(v.ko,1,"vocabulary"),"soft"));
+    l.append(d);
+  }
+}
+
+$("cover").src=scene("MG-COV-01");
+renderHome();
+renderDictTabs();
+
+$("home").onclick=goHome;
+$("repeat").onclick=()=>S&&synth(S.ko,1,"seller");
+$("slow").onclick=()=>S&&synth(S.ko,.72,"seller");
+$("reveal").onclick=()=>{shown=true;render()};
+$("mode").onchange=e=>{mode=e.target.value;if(S){shown=mode!=="listen";optionsRevealed=mode!=="listen";render()}};
+$("translate").onclick=()=>{translate=!translate;$("translate").textContent="Перевод: "+(translate?"вкл.":"выкл.");if(S)renderDialogue()};
+$("sound").onclick=()=>{effects=!effects;$("sound").textContent="Эффекты: "+(effects?"вкл.":"выкл.")};
+$("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$("audioNote").textContent="Полноэкранный режим недоступен."}};
+$("dict").onclick=()=>{stopVoice();renderDictTabs();dictRender();$("dictionary").showModal()};
+$("closeDict").onclick=()=>$("dictionary").close();
+$("search").oninput=dictRender;
+$("dictionary").onclose=stopVoice;
+window.addEventListener("pagehide",stopVoice);
+</script></main></body></html>
